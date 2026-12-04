@@ -1,20 +1,14 @@
 # AI use declaration
 
-The Portfolio 2 brief says AI may be used "to support learning and preparation" and that any AI
-use must be declared honestly. This file is our running record. **Each member adds a line for
-their own use before the final upload.**
+The Portfolio 2 brief states that AI may be used *"to support learning and preparation"* and that all external resources or AI assistance must be declared honestly. This file is Group 2's running record. **Each member should update their row before final Moodle upload.**
 
 | Date | Member | Tool | What it was used for | How we checked it |
 |---|---|---|---|---|
-| 04/12/2026 | Ali Ganji | Claude (Anthropic), AI assistant | Setting up the project repo and plan, summarising the brief, drafting the first slide outline and the introduction / AI services speaker notes | Statistics and claims checked against the cited sources (IEA, AWS docs, OWASP, NCSC); notes to be rewritten in my own words before presenting |
-| | Omar Fardin Aziz | | | |
-| | Ahmed Layan | | | |
-| | Issa Amtot | | | |
+| 04/12/2026 | Ali Ganji (`Z23599848`) | Claude (Anthropic) & Gemini / Antigravity | Setting up the private GitHub repository and workflow, analysing Weeks 1–10 module PDFs, creating inline SVG charts/diagrams, formatting IEEE citations (`[1]`–`[32]`), and drafting/timing speaker scripts | Every statistic, legal date, and AWS architectural claim was verified directly against official AWS docs, IEA (2025), NCSC (2024), OWASP (2025), NIST SP 800-207, ICO, EU Regulation 2024/1689, Pinsent Masons (2026), Spracklen et al. (2025), and Perry et al. (2023); slides and PDF visually inspected end-to-end |
+| | Omar Fardin Aziz (`A00025727`) | *Pending confirmation* | | |
+| | Ahmed Layan (`A00035389`) | *Pending confirmation* | | |
+| | Issa Amtot (`A00015038`) | *Pending confirmation* | | |
 
-The short version for the contributions slide:
+The summary included on Slide 15:
 
-> A generative AI tool was used to help plan the project and draft the first slide outline. All
-> content was checked against the cited sources and rewritten by the group.
-
-If your own use differs (for example, you used no AI at all, or used it for research), update
-your row and tell Ali, so the slide stays accurate.
+> Generative AI assistants (Claude and Gemini / Antigravity) were used during planning to structure the GitHub repository, summarise the module brief and lectures, refine slide visuals, and draft speaker notes. Every statistic, technical claim, legal date, and citation (`[1]`–`[32]`) was independently verified against official AWS, IEA, NCSC, NIST, OWASP, ICO, and EU sources (`docs/ai-use-declaration.md`).

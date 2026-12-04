@@ -1,45 +1,52 @@
-# Delivery checklist and Q&A prep
+# Delivery checklist and Q&A defence playbook
 
-Delivery is worth **7 of the 20 marks**, more than any other criterion.
+Delivery, timing, member contributions, and Q&A defence are worth **7 of the 20 marks**—the largest single block in Portfolio 2, Part 2.
 
-## Timing plan (15:00 hard limit)
+## Timing plan (15:00 hard limit — scripted target ~14:00)
 
-| Clock | Slide | Speaker | Handover line |
-|---|---|---|---|
-| 0:00 | 1–4 | Ali | "Now Omar will show how AI is already used to protect the cloud." |
-| 4:00 | 5–6 | Omar | "Ahmed will now look at AI on the operations side." |
-| 7:00 | 7–8 | Ahmed | "Issa will now cover the new risks this creates." |
-| 10:00 | 9–11 | Issa | "Omar will bring this together into recommendations." |
-| 13:30 | 12 | Omar | "Ali will close." |
-| 14:15 | 13 | Ali | "Thank you, we're happy to take questions." |
+| Clock | Slide(s) | Speaker | Spoken Duration | Handover line |
+|---|---|---|---|---|
+| 0:00–3:00 | 1–4 | **Ali Ganji** (`Z23599848`) | ~3:00 | "Next, Omar will show how AWS already uses AI to defend the cloud." |
+| 3:00–5:45 | 5–6 | **Omar Fardin Aziz** (`A00025727`) | ~2:45 | "Next, Ahmed will examine how AI transforms day-to-day cloud operations." |
+| 5:45–8:45 | 7–8 | **Ahmed Layan** (`A00035389`) | ~3:00 | "That covers operations and builds—now I'll hand over to Issa to examine the new threats and governance challenges AI introduces." |
+| 8:45–12:15 | 9–11 | **Issa Amtot** (`A00015038`) | ~3:30 | "I'll now hand over to Omar for our six-team recommendations." |
+| 12:15–13:15 | 12 | **Omar Fardin Aziz** (`A00025727`) | ~1:00 | "Ali will now conclude our presentation." |
+| 13:15–14:00 | 13 | **Ali Ganji** (`Z23599848`) | ~0:45 | "Thank you. We're happy to take your questions." |
 
-If we're running over at the 10:00 mark, Issa shortens slide 11 to its two headline points.
+*Time-buffer rule:* If running past **11:15** during Slide 11, Issa trims the sustainability examples to the headline IEA doubling point and hands directly to Omar.
 
 ## Rehearsal checklist
 
-- [ ] Full timed run on Sunday, finishing under 14:30
-- [ ] Every handover line said out loud at least once
-- [ ] Nobody reads from the slides; notes are prompts only
-- [ ] Each member can explain every source on their own slides
-- [ ] PDF opens on a different laptop, fonts look right
-- [ ] Backup copy on a USB stick and in email, in case the room PC fails
-- [ ] Arrive at DB117 by 13:50 on Tuesday
+- [ ] Full timed run on Sunday 6 Dec at 14:00, finishing under 14:30 (leaving ≥30s safety margin)
+- [ ] Every handover line spoken out loud word-for-word at least twice
+- [ ] Present from the rehearsal PPTX speaker notes (`dist/AliGanji_OmarAziz_AhmedLayan_IssaAmtot_Portfolio2_Presentation.pptx`) without reading slides verbatim
+- [ ] Every member can explain any source `[1]`–`[32]` on their own slides
+- [ ] Before final upload (Sun 6 Dec, 22:00), confirm Slide 15 (`Pending confirmation` → `Yes` or `None`)
+- [ ] Verify `dist/AliGanji_OmarAziz_AhmedLayan_IssaAmtot_Portfolio2_Presentation.pdf` renders cleanly on a second device; carry USB backup to DB117 by 13:50 on Tue 8 Dec
 
-## Likely questions, and who answers
+---
 
-| Question | Answers | Short answer to build on |
-|---|---|---|
-| Is AI security just normal cloud security? | Issa | Mostly yes: IAM, encryption and logging still apply. New parts are prompt injection, model poisoning and the scope-based responsibility split. |
-| How does GuardDuty use ML, and what can it miss? | Omar | Baselines normal behaviour and correlates signals into attack sequences. It can miss low-and-slow attacks and anything from sources that aren't enabled. |
-| Why not let AI respond automatically to everything? | Omar | False positives could cause outages; keep human approval for destructive actions. |
-| Predictive scaling vs target tracking: which did you use in D3? | Ahmed | We used target tracking at 50% CPU. Predictive suits regular patterns and needs at least 24 hours of history; best used together. |
-| Would you use AI to write the Terraform for this module? | Ahmed | Only as a draft, then validate, scan with Checkov or Trivy, and review the plan. The brief's rules (no `0.0.0.0/0` SSH, no wildcards) are what we check against. |
-| Who is responsible if a Bedrock app leaks data? | Issa | The customer controls what data is sent, IAM and guardrails. AWS secures the service and states prompts aren't used to train its models. |
-| Does the EU AI Act apply to a UK company? | Issa | Yes, if it places AI systems on the EU market or their output is used in the EU. UK GDPR applies regardless. |
-| Is the energy cost of AI worth it? | Ali | Depends on use. Efficient chips, right-sized models and low-carbon regions reduce it; the IEA projects demand roughly doubling by 2030. |
-| Which recommendation would you do first? | Omar | Enable GuardDuty, Security Hub and CloudTrail, and least-privilege model access. It's cheap and covers all teams. |
+## Examiner Q&A Defence Playbook (16 Questions)
 
-## If we get a question nobody prepared for
+| # | Topic | Tough Examiner Question | Lead | Crisp Model Answer (2–3 Sentences) |
+|---|---|---|---|---|
+| **1** | Part 1 D1–D2 | In Part 1 you mapped `SalesTeam` to a public subnet and `ComplianceTeam` to an isolated private subnet. How does that change if `D-TransformationTeam` adds a Bedrock RAG platform? | **Omar** | `D-TransformationTeam` already requires read-and-write IAM, so we keep their compute in a private subnet and route Bedrock and S3 calls over VPC PrivateLink endpoints rather than the public internet. Their instance role gets `s3:GetObject`/`PutObject` on the named knowledge-base bucket plus `bedrock:InvokeModel` on named model ARNs only, while `SalesTeam` stays read-only behind the ALB and `ComplianceTeam` keeps read-only audit access to CloudTrail and Macie findings. |
+| **2** | Part 1 D2–D4 | If an attacker compromises your `SalesTeam` EC2 instance in the public subnet, why can't they exfiltrate customer or AI training data from your D4 S3 bucket? | **Omar** | Three D2/D4 controls block lateral exfiltration: the `SalesTeam` instance profile holds read-only IAM permissions (`GetObject`/`ListBucket`), not write or KMS admin rights, and IMDSv2 blocks simple SSRF credential theft. Furthermore, the D4 bucket enforces Block Public Access, SSE-KMS with a scoped KMS key policy, and a bucket policy denying non-TLS (`aws:SecureTransport = false`), while GuardDuty and CloudTrail flag unusual API calls. |
+| **3** | Part 1 D3 vs AIOps | In D3 you built reactive target-tracking scaling at 50% CPU. Why didn't you just replace it with AWS Predictive Scaling, and when would predictive scaling actually fail? | **Ahmed** | Reactive target tracking scales only *after* CPU crosses 50% and scale-in takes roughly 15 minutes, whereas predictive scaling uses ML on at least 24 hours of CloudWatch history to launch instances 48 hours ahead of recurring daily or weekly peaks. However, predictive scaling does not scale in during forecast mode and fails on sudden unscheduled spikes like a viral launch or DDoS, which is why AWS recommends running it together with target tracking. |
+| **4** | Slopsquatting | You cited Spracklen et al. (2025) on hallucinated packages. How does "slopsquatting" threaten a Terraform and CI/CD pipeline, and how does your pipeline stop it? | **Ahmed** | Spracklen et al. (2025) found at least 5.2% of packages suggested by commercial LLMs and 21.7% from open-source models did not exist, allowing attackers to register those phantom names on PyPI, npm, or provider registries with malicious payloads. Our pipeline blocks this because AI only writes a draft: every change requires `terraform fmt`/`validate`, Checkov or Trivy policy scans, and a human `terraform plan` review before a least-privilege CI role applies it. |
+| **5** | AI Over-confidence | Perry et al. (2023) showed developers with AI write less secure code yet feel more confident. Give one concrete mistake an AI assistant makes against our Part 1 brief. | **Ahmed** | An LLM trained on public tutorials frequently outputs `0.0.0.0/0` inbound rules on SSH port 22, `"Action": "*"` / `"Resource": "*"` IAM policies, or S3 buckets without `aws:SecureTransport` or KMS encryption—all explicitly forbidden in our D2 and D4 brief. Treating AI output like a junior engineer's pull request with automated Checkov/Trivy checks catches those insecure defaults before `apply`. |
+| **6** | Security Services | Explain the exact job of GuardDuty, Macie, and Inspector in an AI cloud stack and what happens if one is left off. | **Omar** | GuardDuty monitors runtime telemetry—CloudTrail, VPC Flow Logs, and DNS—using ML to correlate anomalies into Extended Threat Detection attack sequences. Macie uses ML inside S3 to classify PII and credentials in training or RAG buckets, while Inspector continuously scans EC2 instances, Lambda functions, and ECR container images for known CVEs. Leaving any one disabled creates a blind spot; for example, GuardDuty cannot detect S3 attack sequences if S3 Protection is switched off. |
+| **7** | Automated Response | Why shouldn't Security Hub and EventBridge automatically terminate compromised EC2 instances or revoke all team IAM roles whenever GuardDuty fires? | **Omar** | False positives or noisy anomalies could cause a self-inflicted denial of service on client-facing ALB targets or CI pipelines, and attackers can deliberately trigger alerts to disrupt operations. We automate safe, reversible containment—like swapping in a quarantine security group or alerting via SNS—while requiring human approval for destructive actions like instance termination or mass role revocation, alongside forensic snapshotting. |
+| **8** | Docker & K8s | Weeks 1 and 10 covered Docker and Kubernetes on Minikube. How do those container skills apply when deploying AI models on AWS? | **Ali** | Custom inference microservices on SageMaker or Amazon EKS package model weights and runtimes into Docker containers for reproducible scaling across nodes, moving beyond single EC2 user-data scripts. In production EKS, that demands digest-pinned non-root images scanned by Amazon Inspector or Trivy, Kubernetes Pod Identity (IRSA) for least-privilege S3/KMS access, and network policies mirroring our D2 security groups. |
+| **9** | Zero Trust | How does your cross-cutting recommendation map to the core tenets of NIST SP 800-207 Zero Trust Architecture? | **Omar** | NIST SP 800-207 requires never trusting network location implicitly, verifying every request explicitly, and assuming breach. Our design enforces this through micro-segmented per-team security groups using SG-to-SG references rather than broad CIDRs, short-lived EC2 instance-profile credentials via IMDSv2, TLS-only S3 policies, and continuous GuardDuty/CloudTrail telemetry across every `bedrock:InvokeModel` call. |
+| **10** | CSA Top Threats | How do the risks you identified for AI in the cloud relate to traditional cloud risks in the CSA Top Threats to Cloud Computing (2024)? | **Issa** | Most AI failures map directly onto classic CSA Top Threats—such as Misconfiguration and Inadequate Change Control, Insufficient Identity and Key Management, and Insecure Interfaces/APIs—but AI amplifies their blast radius. Prompt injection (OWASP LLM01) and Excessive Agency (LLM06) turn weak IAM or misconfigured APIs into automated data exfiltration, while AI-generated IaC accelerates cloud misconfiguration at scale. |
+| **11** | ISO/IEC 27017 | Does adopting Amazon Bedrock or SageMaker automatically satisfy ISO/IEC 27017 cloud security controls for a client? | **Issa** | AWS holds ISO/IEC 27017 certification for its underlying infrastructure and managed AI services, covering physical hosting, virtualisation isolation, and AWS's side of operational logging. However, ISO/IEC 27017 explicitly defines customer-side cloud controls—such as IAM segregation, KMS key governance, VPC boundary rules, and CloudTrail monitoring—so our company and the client remain responsible for configuring and auditing those controls. |
+| **12** | Bedrock Privacy | Can you guarantee client prompts sent to Amazon Bedrock won't leak into third-party foundation models or be stored by AWS? | **Issa** | AWS states in its Bedrock data-protection documentation that prompts and completions are not stored or used to train AWS or third-party foundation models and stay within the selected region. Under the AWS Scoping Matrix (Scope 3), our company is still responsible for keeping traffic off the public internet via PrivateLink, applying Bedrock Guardrails for PII redaction, and securing CloudWatch/S3 invocation logs with KMS. |
+| **13** | EU AI Act | Why should a UK-based consulting company care about the EU AI Act, and what changed under the 2026 Digital Omnibus? | **Issa** | Regulation (EU) 2024/1689 applies extraterritorially whenever a UK company places AI systems on the EU market or its AI outputs are used inside the EU, while UK GDPR and ICO rules already govern UK personal data. While prohibitions (Feb 2025) and GPAI rules (Aug 2025) already apply, the 2026 Digital Omnibus postponed standalone high-risk system obligations to 2 December 2027 and embedded high-risk AI to 2 August 2028. |
+| **14** | Trusted Starter IDs | One scenario task is creating "trusted digital identities for new starters". What goes wrong if we automate that with AI? | **Issa** | Automated identity or biometric verification risks demographic bias, opaque rejections, and violating UK GDPR Article 22 restrictions on solely automated decisions, alongside high-risk classification under the EU AI Act. Under our recommendations, `ComplianceTeam` must complete a DPIA before deployment and `AdministrativeTeam` must retain a human-in-the-loop review and appeal path for every flagged onboarding case. |
+| **15** | IEA Energy | With data-centre electricity projected around 945 TWh by 2030, is the productivity gain of cloud AI worth the energy and financial cost? | **Ali** | Only when workloads are governed deliberately rather than defaulting to oversized frontier models for trivial tasks. Because inference is billed per token and drives nearly half of projected electricity growth, our company can capture AI's security and DevOps gains sustainably by using smaller task-specific models, AWS Trainium/Inferentia chips, low-carbon regions, cost allocation tags, and AWS carbon tracking. |
+| **16** | Delivery & Contingency | How did you verify your claims and manage team resilience under the 15-minute limit? | **Ali** | Each section owner verified sources against primary AWS docs, IEA, NCSC, NIST, and peer-reviewed papers, with numbered IEEE citations on every content slide. We used GitHub PR reviews, an honest AI-use declaration, scripted handovers targeting 14:00, and a contingency plan where I act as backup presenter while Slide 15 truthfully records each member's contribution. |
 
-Ali passes it to the most relevant member. The member answers briefly and honestly. If unsure,
-say what we know, then: "We didn't research that specifically, but we'd expect ... because ...".
+## If we get an unexpected question
+
+Ali routes it to the most relevant member (`Omar` for security/Part 1 D1–D4, `Ahmed` for AIOps/Terraform, `Issa` for threats/shared responsibility/law, `Ali` for AI services/containers/energy). State what is known from the module and research, then bridge honestly: *"We didn't test that specific feature directly, but based on [principle/service], we would expect ... because ..."*

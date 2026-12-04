@@ -5,8 +5,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DECK="$ROOT/slides/deck.md"
 OUT_DIR="$ROOT/dist"
-PDF_NAME="Group2_Portfolio2_Presentation.pdf"
-PPTX_NAME="Group2_Portfolio2_Presentation.pptx"
+PDF_NAME="AliGanji_OmarAziz_AhmedLayan_IssaAmtot_Portfolio2_Presentation.pdf"
+PPTX_NAME="AliGanji_OmarAziz_AhmedLayan_IssaAmtot_Portfolio2_Presentation.pptx"
 
 mkdir -p "$OUT_DIR"
 cd "$ROOT"

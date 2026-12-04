@@ -1,46 +1,27 @@
 # 01 · Introduction and AI services in the cloud
 
-**Owner:** Ali Ganji · **Slides:** 1–4 · **Time:** about 3:15 (plus 0:45 for the conclusion on slide 13)
+**Owner:** Ali Ganji (`Z23599848`) · **Slides:** 1–4, 13 · **Time:** ~3:45 total (3:00 intro/services + 0:45 conclusion)
 
 ## Key points
 
-### How AI is delivered (slide 3)
-- AWS presents its AI offer as layers. From bottom to top: infrastructure (GPU instances,
-  Trainium, Inferentia); tools to build your own models (SageMaker AI); foundation models through
-  one API (Bedrock); ready-made applications (Amazon Q).
-- **Bedrock**: a managed service that gives API access to foundation models from Amazon and
-  third parties (e.g. Anthropic, Meta, Mistral). It adds Guardrails (content and sensitive-data
-  filters) and Knowledge Bases (retrieval-augmented generation over company documents).
-- **SageMaker AI**: build, train, tune and deploy custom ML models. More control, more responsibility.
-- **Trainium / Inferentia**: AWS-designed chips for training and inference, positioned as cheaper
-  and more energy-efficient alternatives to general-purpose GPUs.
-- Trade-off: the higher the layer, the less you manage and the less you control. This sets up
-  Issa's shared responsibility slide.
+### How AI is delivered (Slide 3)
+- AWS delivers AI across four layers:
+  1. **Applications:** **Amazon Q Business** `[1]` — enterprise generative AI assistant grounded in company data with native access controls.
+  2. **Foundation models:** **Amazon Bedrock** `[2]` — serverless API to multi-provider models (Amazon, Anthropic, Meta, Mistral), plus **Bedrock Guardrails** (harmful content, PII redaction, prompt-injection filtering) and **Knowledge Bases** (managed RAG).
+  3. **Build your own:** **Amazon SageMaker AI** & **Amazon EKS** `[3]` — custom model training/tuning and containerised GPU orchestration (HyperPod + EKS links directly to **Week 10 Kubernetes** and **Week 1 Docker** hardening).
+  4. **Infrastructure:** GPU instances plus **AWS Trainium** (training) and **AWS Inferentia** (inference) custom chips `[4]`.
+- **Control trade-off:** higher layers reduce operational management, while customer control narrows.
 
-### Impact on infrastructure (slide 4)
-- IEA (2025): data centres used about **415 TWh in 2024 (about 1.5% of global electricity)**. The
-  Base Case is about **945 TWh by 2030**, about 15% growth per year. Accelerated servers account
-  for almost half of the net increase.
-  - Note: a later IEA update ("Key questions on energy and AI") revises 2025 to 485 TWh and
-    2030 to about 950 TWh. If asked, the picture is the same: roughly doubling by 2030.
-- GPU scarcity: AWS offers **EC2 Capacity Blocks for ML** (reserve GPU capacity for a set period).
-- Cost: inference is billed per token or per hour, so costs grow with usage. This needs tagging,
-  budgets and right-sizing, which links to the module topic "tagging cloud resources".
-- Security: new assets (model weights, training data, prompts, logs). Same controls as our D4
-  storage: KMS encryption, blocked public access, least-privilege access.
+### Impact on infrastructure (Slide 4)
+- **IEA (2025) *Energy and AI*** `[5]`: global data-centre electricity demand was **~415 TWh in 2024** (~1.5% of global electricity), projected in the Base Case to reach **~945 TWh by 2030** (~3% of global demand, ~15% annual growth). Accelerated AI servers drive **almost half** of the net increase (~30%/yr growth).
+- **Capacity:** scarce GPUs push teams toward **EC2 Capacity Blocks for ML** `[6]` and custom silicon `[4]`.
+- **FinOps & tagging:** per-token Bedrock inference scales with every request, requiring **AWS Cost Allocation Tags** `[7]` and team budgets.
+- **New assets & D4 security:** model weights, training data, prompts, and logs must be inventoried, encrypted with **S3 SSE-KMS** `[8]`, restricted with TLS-only bucket policies (`aws:SecureTransport`), and governed by least-privilege IAM (`bedrock:InvokeModel` on named ARNs).
 
-## Links to our Part 1 build
-- D4: an S3 bucket with SSE-KMS and a TLS-only policy is exactly how you would store training
-  data or Bedrock knowledge-base documents.
-- D2: least-privilege IAM. Model access should be `bedrock:InvokeModel` on specific model ARNs,
-  not `bedrock:*`.
-
-## Q&A prep
-- *Why not just run your own GPUs?* Capital cost, scarcity, utilisation. The cloud lets you rent
-  for a training run and stop paying afterwards.
-- *Is Bedrock safe for client data?* AWS states prompts and completions aren't used to train AWS
-  models or shared with model providers (AWS 2025i). The customer still controls IAM, encryption
-  and what data is sent.
+## Module & Part 1 links
+- **D4 Storage:** S3 Block Public Access + SSE-KMS + TLS-only policy directly protects training data and RAG buckets.
+- **D2 IAM:** Scope `bedrock:InvokeModel` to named model ARNs rather than `bedrock:*`.
+- **Weeks 1 & 10:** Custom model containers on SageMaker/EKS apply digest-pinned non-root images and Trivy/Inspector scanning.
 
 ## Sources
-AWS 2023; AWS 2025a, b, c, i; IEA 2025. Full entries are in `references.md`.
+IEEE `[1]`–`[8]` in `references.md`.

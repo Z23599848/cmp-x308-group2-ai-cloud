@@ -7,14 +7,6 @@ title: The Impact of AI on Cloud Computing (Group 2)
 description: CMP020X308A Secure Cloud Computing, Portfolio 2 Part 2, Group 2
 ---
 
-<!--
-HOW TO EDIT THIS DECK
-- Each slide is separated by a line with three dashes.
-- The footer of every slide names the presenter. Only edit the slides you own.
-- Speaker notes are HTML comments under each slide. Write yours in your own words.
-- Build locally with `npm run build`, or push and let GitHub Actions build the PDF.
--->
-
 <!-- _class: lead -->
 <!-- _paginate: false -->
 <!-- _footer: "Week 11 · Tuesday 8 December 2026 · DB117" -->
@@ -27,16 +19,14 @@ HOW TO EDIT THIS DECK
 
 | Member | Student ID | Presents |
 |---|---|---|
-| Ali Ganji (group lead) | [ID] | Introduction · AI services in the cloud · Conclusion |
-| Omar Fardin Aziz | [ID] | AI for cloud security · Recommendations |
-| Ahmed Layan | [ID] | AI for cloud operations · AI-generated IaC |
-| Issa Amtot | [ID] | New threats · Shared responsibility · Governance |
+| Ali Ganji (group lead) | Z23599848 | Introduction · AI services in the cloud · Conclusion |
+| Omar Fardin Aziz | A00025727 | AI for cloud security · Recommendations |
+| Ahmed Layan | A00035389 | AI for cloud operations · AI-generated IaC |
+| Issa Amtot | A00015038 | New threats · Shared responsibility · Governance |
 
 <!--
-ALI (about 15 seconds)
-Good afternoon. We are Group 2. I'm Ali, and with me are Omar, Ahmed and Issa.
-Our topic is the impact of AI on cloud computing. Each of us will present one part,
-and we'll take questions together at the end.
+ALI (0:00–0:15, ~35 words):
+Good afternoon, everyone. We are Group 2. I'm Ali, and joining me today are Omar, Ahmed, and Issa. Together we'll examine how artificial intelligence impacts cloud computing, and we'll take your questions at the end.
 -->
 
 ---
@@ -62,27 +52,18 @@ Machine learning already drives threat detection, predictive scaling and metric 
 <div class="card risk">
 
 ### AI is used **against** the cloud
-Prompt injection, data leakage through AI tools, poisoned models and AI-assisted phishing.
+Prompt injection, data leakage through AI tools, poisoned models, slopsquatting and AI-assisted phishing.
 
 </div>
 </div>
 
-<div class="takeaway">Our question: how can a company like the one in our coursework adopt AI in the cloud <em>securely</em>?</div>
+<div class="takeaway">Our question: how can a six-team company like the one in our coursework adopt AI in the cloud <em>securely</em>?</div>
 
-<p class="src">Agenda: AI services → AI for security → AI for operations → threats, shared responsibility, governance → recommendations</p>
+<p class="src">Agenda: AI services → AI for security → AI for operations → threats, shared responsibility, governance → six-team recommendations</p>
 
 <!--
-ALI (about 50 seconds)
-AI and cloud computing now depend on each other in three ways.
-First, AI runs on the cloud. Very few companies buy their own GPU clusters. They rent capacity
-through services like SageMaker AI and Bedrock and pay for what they use.
-Second, AI runs inside the cloud. Many security and operations services we used in our labs
-already rely on machine learning, for example GuardDuty and predictive auto scaling.
-Third, AI is used against the cloud. Attackers use it, and AI systems themselves become new targets.
-So the question we answer today is how a company like the one in our coursework scenario,
-with its six teams, can adopt AI in the cloud securely.
-We'll go from services, to security, to operations, to the new risks and governance,
-and finish with recommendations.
+ALI (0:15–1:05, ~110 words):
+AI and cloud computing now depend on each other in three ways. First, AI runs on the cloud: few organisations buy GPU clusters, choosing instead to rent capacity through services like SageMaker AI and Bedrock. Second, AI runs inside the cloud: security and operations tools from our labs, such as GuardDuty and predictive scaling, already rely on machine learning. Third, AI is used against the cloud, giving attackers new leverage while creating new targets. Today we answer one question: how can a six-team organisation like our coursework company adopt AI securely? We will move from cloud AI services to AI-driven security, operations, emerging threats, governance, and practical team recommendations.
 -->
 
 ---
@@ -95,10 +76,10 @@ and finish with recommendations.
 <div class="cols-wide">
 <div>
 <div class="stack">
-  <div class="layer"><b>Applications</b><span>Ready-made assistants, e.g. Amazon Q, built into tools staff already use</span></div>
-  <div class="layer"><b>Foundation models</b><span><strong>Amazon Bedrock</strong>: one API to models from Amazon, Anthropic, Meta, Mistral and others, plus Guardrails and Knowledge Bases (RAG)</span></div>
-  <div class="layer"><b>Build your own</b><span><strong>Amazon SageMaker AI</strong>: build, train, tune and deploy custom models</span></div>
-  <div class="layer"><b>Infrastructure</b><span>GPU instances, AWS <strong>Trainium</strong> (training) and <strong>Inferentia</strong> (inference) chips, high-bandwidth networking</span></div>
+  <div class="layer"><b>Applications</b><span>Ready-made assistants, e.g. <strong>Amazon Q</strong> [1], grounded in company data with native access controls</span></div>
+  <div class="layer"><b>Foundation models</b><span><strong>Amazon Bedrock</strong> [2]: one serverless API to multi-provider models, plus Guardrails and RAG Knowledge Bases</span></div>
+  <div class="layer"><b>Build your own</b><span><strong>Amazon SageMaker AI</strong> &amp; <strong>Amazon EKS</strong> [3]: build, tune and run containerised GPU models (Week 10 link)</span></div>
+  <div class="layer"><b>Infrastructure</b><span>GPU instances, AWS <strong>Trainium</strong> (training) and <strong>Inferentia</strong> (inference) custom silicon [4]</span></div>
 </div>
 </div>
 <div>
@@ -106,26 +87,16 @@ and finish with recommendations.
 ### What this means
 - AI becomes a **managed service**: no data centre or GPU purchase needed
 - Pay per hour (training) or **per token** (inference)
-- The higher the layer, the less the customer manages, and the less they control
+- **Control trade-off:** higher layers reduce ops effort, but customer control narrows [2], [3]
 
 </div>
 </div>
 
-<p class="src">Sources: AWS (2025a) Amazon Bedrock User Guide; AWS (2025b) Amazon SageMaker AI; AWS (2025c) AWS Trainium</p>
+<p class="src">Refs: [1] AWS Amazon Q Business; [2] AWS Amazon Bedrock; [3] AWS SageMaker AI &amp; HyperPod on EKS; [4] AWS Trainium &amp; Inferentia.</p>
 
 <!--
-ALI (about 55 seconds)
-Cloud providers deliver AI as a stack. On AWS it looks like this.
-At the bottom is infrastructure: GPU instances, and AWS's own chips, Trainium for training
-and Inferentia for inference.
-Above that is SageMaker AI, for teams that want to build and train their own models.
-Then Bedrock, which gives one API to foundation models from several providers.
-It also adds Guardrails, which filter harmful content and sensitive data, and Knowledge Bases,
-which let a model answer from a company's own documents.
-At the top are ready-made assistants like Amazon Q.
-The key point is that AI has become a managed service you pay for per hour or per token.
-The higher up the stack you go, the less you manage, but also the less you control.
-That trade-off comes back when Issa talks about shared responsibility.
+ALI (1:05–2:00, ~127 words):
+Cloud providers deliver AI as a four-layer stack, and on AWS it starts with infrastructure: GPU instances alongside AWS custom chips, Trainium for training and Inferentia for low-cost inference. Above that sits Amazon SageMaker AI for building, tuning, and deploying custom models, as well as containerised GPU training and inference orchestrated on Amazon EKS, connecting directly to our Week 10 Kubernetes work. Next is Amazon Bedrock, offering one serverless API across leading foundation models, paired with Guardrails to filter harmful outputs and Knowledge Bases for retrieval-augmented generation over internal documents. At the top sit ready-made assistants like Amazon Q. Ultimately, AI becomes a managed service billed per hour or per token: the higher you move up the stack, the less you manage, and the less you control.
 -->
 
 ---
@@ -138,36 +109,43 @@ That trade-off comes back when Issa talks about shared responsibility.
 <div class="cols-wide">
 <div>
 
-- **Demand:** accelerated (AI) servers account for almost **half** of the projected growth in data-centre electricity use
-- **Capacity:** GPUs are scarce, so providers sell reserved capacity (e.g. EC2 Capacity Blocks for ML) and build custom chips
-- **Cost:** inference cost grows with every request, so AI spend needs tagging, budgets and right-sizing (FinOps)
-- **Security:** new high-value assets appear: **model weights, training data, prompts and logs**. They must be inventoried, tagged, encrypted and access-controlled like any customer data
+- **Demand:** accelerated (AI) servers drive almost **half** of the net increase in data-centre electricity use [5]
+- **Capacity:** scarce GPUs push teams toward reserved **EC2 Capacity Blocks for ML** and custom silicon [4], [6]
+- **FinOps:** per-token inference scales with every prompt, requiring **cost allocation tags** and budgets [7]
+- **Security:** new high-value assets (**model weights, training data, prompts, logs**) need D4-grade **SSE-KMS**, TLS-only policies and least-privilege IAM [8]
 
 </div>
-<div class="card caution">
-<p class="kicker">Data-centre electricity (IEA)</p>
-<div class="stat">415<small> TWh in 2024</small></div>
-<p>about 1.5% of global electricity</p>
-<div class="stat risk">945<small> TWh by 2030</small></div>
-<p>IEA Base Case, about 15% growth per year</p>
+<div class="viz-box">
+<p class="kicker" style="margin-bottom:6px;">Global data-centre electricity (IEA Base Case) [5]</p>
+<svg viewBox="0 0 380 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IEA data-centre electricity demand 2024 to 2030">
+  <rect x="0" y="0" width="380" height="210" fill="#fffdf8"/>
+  <line x1="48" y1="162" x2="352" y2="162" stroke="#d6cfbf" stroke-width="1.5"/>
+  <line x1="48" y1="92" x2="352" y2="92" stroke="#ebe6d9" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="48" y1="36" x2="352" y2="36" stroke="#ebe6d9" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="42" y="166" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">0</text>
+  <text x="42" y="96" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">500</text>
+  <text x="42" y="40" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">1000</text>
+  <rect x="86" y="104" width="76" height="58" rx="3" fill="#127a5b"/>
+  <text x="124" y="96" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#127a5b">415 TWh</text>
+  <text x="124" y="180" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" fill="#0e1726">2024</text>
+  <text x="124" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">~1.5% global</text>
+  <rect x="230" y="30" width="76" height="132" rx="3" fill="#b3261e"/>
+  <text x="268" y="22" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#b3261e">945 TWh</text>
+  <text x="268" y="180" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" fill="#0e1726">2030 (proj.)</text>
+  <text x="268" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">~3% · +15%/yr</text>
+  <path d="M168 112 Q198 66 224 58" fill="none" stroke="#a8661a" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="224,58 216,55 218,63" fill="#a8661a"/>
+  <text x="195" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#a8661a">~50% AI</text>
+</svg>
+<p style="font-size:13.5px; color:#5b6474; margin:6px 0 0;">Accelerated AI servers grow ~30%/yr, over 4x faster than overall electricity demand [5].</p>
 </div>
 </div>
 
-<p class="src">Sources: IEA (2025) Energy and AI; AWS (2023) EC2 Capacity Blocks for ML</p>
+<p class="src">Refs: [4] AWS Trainium &amp; Inferentia; [5] IEA Energy and AI (2025); [6] EC2 Capacity Blocks; [7] AWS Cost Allocation Tags; [8] S3 SSE-KMS.</p>
 
 <!--
-ALI (about 60 seconds)
-AI also changes the infrastructure underneath the cloud.
-The International Energy Agency estimates data centres used about 415 terawatt-hours in 2024,
-around 1.5% of the world's electricity. In its base case that more than doubles to about
-945 terawatt-hours by 2030, and accelerated servers for AI are almost half of that growth.
-For customers this shows up in three ways. Capacity: GPUs are scarce, so AWS sells reserved
-blocks of GPU time and builds its own chips. Cost: every inference request costs money,
-so AI spend has to be tagged and budgeted like any other workload.
-And security, which is the focus of this module: AI creates new high-value assets.
-Model weights, training data, prompts and logs all need to be inventoried, tagged and encrypted,
-just like the customer data we protected in our own Terraform build.
-Now Omar will show how AI is already used to protect the cloud.
+ALI (2:00–3:00, ~138 words):
+AI also reshapes the physical and financial cloud underneath. According to the International Energy Agency's 2025 Energy and AI report, data centres consumed roughly 415 terawatt-hours in 2024, around 1.5 percent of global electricity. In its base case, demand more than doubles to 945 terawatt-hours by 2030—roughly 15 percent annual growth—with AI-focused accelerated servers driving almost half of that net increase. For cloud customers, this triggers three operational shifts. First, capacity: scarce GPUs push teams toward reserved EC2 Capacity Blocks for ML and custom silicon. Second, FinOps: per-token inference bills scale with every request, making cost-allocation tagging and budgets essential. Third, security: AI introduces sensitive new assets—model weights, training data, prompts, and logs—which require the exact same KMS encryption and S3 access controls we enforced in Deliverable 4. Next, Omar will show how AWS already uses AI to defend the cloud.
 -->
 
 ---
@@ -179,22 +157,17 @@ Now Omar will show how AI is already used to protect the cloud.
 
 | Service | What ML and automation do | Example finding |
 |---|---|---|
-| **Amazon GuardDuty** | Learns normal behaviour from CloudTrail, VPC Flow Logs and DNS logs; flags anomalies and known threats | EC2 instance talking to a crypto-mining domain |
-| **GuardDuty Extended Threat Detection** | AI/ML correlates signals across resources and time into one **attack sequence** finding, mapped to MITRE ATT&CK | Stolen credentials → privilege change → S3 data access |
-| **Amazon Macie** | Machine learning and pattern matching discover sensitive data in S3 | Passport numbers in an unencrypted bucket |
-| **Amazon Inspector** | Continuous, automated vulnerability scanning with a risk score | Critical CVE on a web-server AMI |
-| **AWS Security Hub** | Aggregates findings and checks against benchmarks | One view of every team's findings |
+| **Amazon GuardDuty** [9] | Baselines CloudTrail, VPC Flow Logs and DNS logs; flags anomalies without host agents | EC2 instance calling a crypto-mining domain |
+| **GuardDuty Extended Threat Detection** [9] | Correlates weak signals over a **24h window** into one **Critical** attack sequence mapped to MITRE ATT&amp;CK | Stolen credentials → IAM escalation → S3 exfiltration |
+| **Amazon Macie** [10] | ML and pattern matching discover sensitive PII and keys in S3 (Lab 3 link) | Passport numbers in an unencrypted bucket |
+| **Amazon Inspector** [11] | Continuous CVE scanning across EC2, Lambda and **ECR container images** (Weeks 1 &amp; 10) | Critical CVE inside a container base image |
+| **AWS Security Hub** [12] | Aggregates findings and checks posture against **CIS, AWS FSBP &amp; NIST SP 800-53** | Single view of all six teams' findings |
 
-<p class="src">Sources: AWS (2025d) GuardDuty Extended Threat Detection; AWS (2025e) Amazon Macie; AWS (2025f) Amazon Inspector</p>
+<p class="src">Refs: [9] AWS GuardDuty Extended Threat Detection; [10] Amazon Macie; [11] Amazon Inspector; [12] AWS Security Hub CSPM.</p>
 
 <!--
-OMAR: write your own speaker notes here (about 90 seconds, roughly 200 words).
-Key points to cover in your own words:
-- GuardDuty baselines normal activity and flags anomalies; it needs no agents for the core log sources.
-- Extended Threat Detection: multi-stage attacks become one Critical "attack sequence" finding with a timeline.
-- Why ML matters: correlates weak signals a human analyst would miss; reduces alert fatigue.
-- Macie and Inspector: link to our Lab 3 (Macie) and to protecting customer data.
-See research/02-ai-for-cloud-security.md for sources and Q&A prep.
+OMAR (3:00–4:25, ~185 words):
+Thanks, Ali. Even before an organisation deploys its own models, machine learning is already embedded inside AWS security services. Start with Amazon GuardDuty. Without needing agents on our servers, it baselines normal behaviour across CloudTrail management events, VPC Flow Logs, and DNS logs to catch anomalies like crypto-mining or unusual API calls. With GuardDuty Extended Threat Detection, AI correlates weak signals across resources over a 24-hour rolling window into a single Critical attack sequence finding mapped to MITRE ATT&CK, complete with an incident timeline—though S3 attack sequences require S3 Protection enabled. Alongside GuardDuty, Amazon Macie—which we used in Lab 3—applies machine learning and pattern matching to uncover exposed PII or credentials in S3 buckets. Amazon Inspector continuously scans EC2 instances, Lambda functions, and ECR container images for vulnerabilities, tying our Week 1 hardening to our Week 10 Docker and Kubernetes workloads. Finally, AWS Security Hub aggregates all of these findings into one view and evaluates our posture against CIS, AWS Foundational Security Best Practices, and NIST SP 800-53. Together, ML reduces alert fatigue by connecting subtle clues human analysts might miss.
 -->
 
 ---
@@ -204,45 +177,70 @@ See research/02-ai-for-cloud-security.md for sources and Q&A prep.
 
 # From detection to automated response
 
-<div class="flow">
-  <div class="step hot"><b>Detect</b>GuardDuty finding: unusual API calls from an EC2 role</div>
-  <div class="arrow">→</div>
-  <div class="step"><b>Aggregate</b>Security Hub collects and prioritises</div>
-  <div class="arrow">→</div>
-  <div class="step"><b>Route</b>EventBridge rule matches high severity</div>
-  <div class="arrow">→</div>
-  <div class="step ok"><b>Respond</b>Lambda swaps in a quarantine security group, revokes role sessions</div>
-  <div class="arrow">→</div>
-  <div class="step ok"><b>Notify</b>SNS alert to the on-call team</div>
+<div class="viz-box" style="margin-bottom:14px; padding:10px 14px;">
+<svg viewBox="0 0 1080 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Event-driven SOAR pipeline from GuardDuty to SNS and human gate">
+  <rect x="0" y="0" width="1080" height="128" fill="#fffdf8"/>
+  <rect x="8" y="10" width="188" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
+  <rect x="8" y="10" width="188" height="5" fill="#b3261e"/>
+  <text x="20" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">1. Detect</text>
+  <text x="20" y="60" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">GuardDuty flags</text>
+  <text x="20" y="79" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">unusual EC2 role</text>
+  <text x="20" y="98" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">API calls [9]</text>
+  <text x="210" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#5b6474">→</text>
+  <rect x="226" y="10" width="188" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
+  <rect x="226" y="10" width="188" height="5" fill="#243044"/>
+  <text x="238" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">2. Aggregate</text>
+  <text x="238" y="60" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">Security Hub scores</text>
+  <text x="238" y="79" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">and prioritises the</text>
+  <text x="238" y="98" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">finding [12]</text>
+  <text x="428" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#5b6474">→</text>
+  <rect x="444" y="10" width="188" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
+  <rect x="444" y="10" width="188" height="5" fill="#243044"/>
+  <text x="456" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">3. Route</text>
+  <text x="456" y="60" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">EventBridge rule</text>
+  <text x="456" y="79" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">matches Critical /</text>
+  <text x="456" y="98" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">High severity [13]</text>
+  <text x="646" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#5b6474">→</text>
+  <rect x="662" y="10" width="204" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
+  <rect x="662" y="10" width="204" height="5" fill="#127a5b"/>
+  <text x="674" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">4. Contain</text>
+  <text x="674" y="60" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">Lambda / SSM swaps</text>
+  <text x="674" y="79" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">quarantine SG &amp; revokes</text>
+  <text x="674" y="98" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">IAM sessions [13]</text>
+  <text x="880" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#5b6474">→</text>
+  <rect x="896" y="10" width="176" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
+  <rect x="896" y="10" width="176" height="5" fill="#a8661a"/>
+  <text x="908" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">5. Notify &amp; Gate</text>
+  <text x="908" y="60" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">SNS alerts on-call;</text>
+  <text x="908" y="79" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">human approves</text>
+  <text x="908" y="98" font-family="IBM Plex Sans, sans-serif" font-size="14" fill="#243044">termination [13]</text>
+</svg>
 </div>
 
 <div class="cols">
 <div class="card benefit">
 
 ### Benefits
-- Response in seconds, 24/7, across regions
-- Same playbook every time, fully logged
-- Analysts spend time investigating, not triaging alerts
+- Containment in seconds, 24/7, across regions
+- Deterministic, logged playbooks mirror D2 SGs
+- Analysts focus on forensics, not alert triage
 
 </div>
 <div class="card caution">
 
-### Limits
-- False positives and false negatives; attackers adapt ("low and slow")
-- Detects only what is switched on (no S3 Protection → no S3 attack sequences)
-- Keep a human approval step for destructive actions
+### Limits &amp; critical trade-offs
+- False positives can disrupt healthy client workloads
+- Blind if S3 Protection is off or attacks are low-and-slow [9]
+- **Human-in-the-loop** required for destructive actions
 
 </div>
 </div>
 
-<p class="src">Sources: AWS (2025d) GuardDuty Extended Threat Detection; Amazon EventBridge and AWS Lambda documentation</p>
+<p class="src">Refs: [9] AWS GuardDuty Extended Threat Detection; [12] AWS Security Hub; [13] AWS EventBridge, Lambda &amp; SSM Automation.</p>
 
 <!--
-OMAR: write your own speaker notes here (about 80 seconds).
-Key points:
-- Walk the flow left to right using one example finding.
-- Link to our build: quarantine SG idea mirrors the per-team SGs from D2.
-- Be critical: ML is not magic; coverage depends on what is enabled; keep humans in the loop.
+OMAR (4:25–5:45, ~176 words):
+Detection alone is not enough when cloud attacks unfold in minutes, so teams pair ML detection with event-driven automated response. Suppose GuardDuty flags unusual API calls from a compromised EC2 role. That finding flows into AWS Security Hub, where an Amazon EventBridge rule matches its high severity and triggers an AWS Lambda function or Systems Manager Automation runbook. Within seconds, that playbook swaps the instance into a quarantine security group—the exact inverse of the per-team security groups we built in Deliverable 2—revokes the compromised IAM role sessions, and snapshots volumes for forensics, while Amazon SNS alerts the on-call engineer. This gives us consistent, logged containment around the clock, freeing analysts for genuine investigation. However, we must stay critical. Machine learning is not magic: false positives can isolate healthy production workloads, attackers adapt with low-and-slow evasion, and GuardDuty only sees what we switch on. That is why destructive actions like terminating instances must sit behind a human-in-the-loop approval gate. Next, Ahmed will examine how AI transforms day-to-day cloud operations.
 -->
 
 ---
@@ -252,36 +250,54 @@ Key points:
 
 # AIOps: from reacting to predicting
 
-<div class="cols">
-<div class="card">
+<div class="cols-wide">
+<div>
+<div class="card" style="margin-bottom:12px;">
 
-### Reactive (what we built in Lab 9)
-- **Target tracking:** add instances when average CPU passes 50%
-- New instances arrive **after** the spike starts
-- Static CloudWatch thresholds need constant tuning
+### Reactive (what we built in Lab 9 / D3)
+- **Target tracking:** scales out after average CPU passes 50%; scale-in took ~15 min
+- Static CloudWatch thresholds demand constant manual tuning
 
 </div>
 <div class="card benefit">
 
-### Predictive (ML-driven)
-- **EC2 Auto Scaling predictive scaling:** ML forecasts load from past daily and weekly patterns and adds capacity **before** the spike (needs at least 24 hours of history)
-- **CloudWatch anomaly detection:** ML learns an expected band for a metric and alarms only when it leaves the band
-- AI assistants help find root causes across logs, metrics and traces
+### Predictive &amp; AIOps (ML-driven)
+- **Predictive scaling [14]:** trains on up to 14 days of history (min 24h) to forecast **48h ahead**; proactively launches capacity before peaks
+- **CloudWatch anomaly detection [15]:** builds dynamic expected bands (`ANOMALY_DETECTION_BAND`), cutting false alarms
+- **Kubernetes &amp; RCA [16]:** container HPA plus AI log/trace correlation speeds root-cause analysis
 
 </div>
 </div>
+<div class="viz-box">
+<p class="kicker" style="margin-bottom:6px;">Scaling timing: Reactive vs Predictive [14]</p>
+<svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reactive target tracking lag versus ML predictive scaling ahead of load">
+  <rect x="0" y="0" width="380" height="230" fill="#fffdf8"/>
+  <line x1="42" y1="184" x2="360" y2="184" stroke="#d6cfbf" stroke-width="1.5"/>
+  <line x1="42" y1="30" x2="42" y2="184" stroke="#d6cfbf" stroke-width="1.5"/>
+  <text x="195" y="204" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">Time (daily traffic peak)</text>
+  <text x="16" y="108" text-anchor="middle" transform="rotate(-90 16 108)" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">Capacity / Load</text>
+  <path d="M46 160 L96 158 C122 156 140 62 172 56 C206 50 230 58 258 152 L352 158" fill="none" stroke="#0e1726" stroke-width="2.5"/>
+  <path d="M46 154 L90 152 C110 148 122 48 158 46 L256 46 C270 46 280 148 352 148" fill="none" stroke="#127a5b" stroke-width="2.5"/>
+  <path d="M46 164 L148 164 L154 78 L272 78 L286 164 L352 164" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="160" y="114" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#b3261e">Warm-up lag</text>
+  <line x1="54" y1="18" x2="76" y2="18" stroke="#0e1726" stroke-width="2.5"/>
+  <text x="82" y="22" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0e1726">Actual load</text>
+  <line x1="158" y1="18" x2="180" y2="18" stroke="#127a5b" stroke-width="2.5"/>
+  <text x="186" y="22" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#127a5b">Predictive</text>
+  <line x1="258" y1="18" x2="280" y2="18" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="286" y="22" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#b3261e">Reactive</text>
+</svg>
+<p style="font-size:13px; color:#5b6474; margin:4px 0 0;">Predictive scaling handles recurring peaks; target tracking handles scale-in and unexpected spikes [14].</p>
+</div>
+</div>
 
-<div class="takeaway">Best practice: combine predictive scaling with target tracking, so the forecast handles the pattern and the reactive policy handles surprises.</div>
+<div class="takeaway">Best practice: combine predictive scaling (forecasts) with target tracking (surprises and scale-in) [14].</div>
 
-<p class="src">Sources: AWS (2025g) Predictive scaling for Amazon EC2 Auto Scaling; AWS (2025h) CloudWatch anomaly detection</p>
+<p class="src">Refs: [14] AWS EC2 Predictive Scaling; [15] CloudWatch Anomaly Detection; [16] Kubernetes HorizontalPodAutoscaler.</p>
 
 <!--
-AHMED: write your own speaker notes here (about 90 seconds).
-Key points:
-- Contrast with our D3 build (target tracking at 50% CPU, scale-in took about 15 minutes).
-- Predictive scaling learns daily/weekly patterns; good for predictable client traffic.
-- Anomaly detection bands vs static thresholds; fewer false alarms.
-- Risk: a forecast is only as good as its history; unusual events still need reactive policies.
+AHMED (5:45–7:15, ~196 words):
+In our D3 build from Lab 9, we configured reactive target tracking on EC2 Auto Scaling to add instances once average CPU passed 50%. It works, but new instances only launch after a spike begins, and our scale-in took around 15 minutes. Similarly, static CloudWatch alarms need constant manual tuning as traffic changes. AIOps shifts this from reacting to predicting. Amazon EC2 Auto Scaling predictive scaling uses machine learning to analyse daily and weekly patterns across up to 14 days of history, requiring at least 24 hours of data, and forecasts load 48 hours ahead, launching capacity before demand hits. Because predictive scaling does not scale in during forecast mode, AWS recommends combining it with target tracking so forecasts handle recurring patterns while reactive rules handle unexpected surges, just like Kubernetes HorizontalPodAutoscaler handles pod-level bursts. For monitoring, CloudWatch anomaly detection learns an expected band around a metric and alarms only when behaviour breaks outside it, cutting false alarms. And AI log and trace correlation speeds up root-cause analysis. Of course, forecasts still depend on historical data, so one-off events like a product launch always need reactive safeguards.
 -->
 
 ---
@@ -295,34 +311,30 @@ Key points:
 <div>
 
 ### What can go wrong
-- **Insecure defaults:** SSH open to `0.0.0.0/0`, `"Action": "*"`, public S3 buckets: exactly what our portfolio brief forbids
-- **Hallucinations:** invented resources, arguments or packages. Spracklen et al. (2025): at least **5.2%** (commercial models) and **21.7%** (open-source models) of suggested packages did not exist, an opening for "slopsquatting"
-- **Over-confidence:** developers with an AI assistant wrote less secure code but believed it was more secure (Perry et al., 2023)
+- **Insecure defaults:** SSH open to `0.0.0.0/0`, `"Action": "*"`, public S3 buckets—all forbidden by our Part 1 brief
+- **Hallucinations [17]:** 16 code LLMs across 576k samples invented **5.2%** (commercial) and **21.7%** (open-source) non-existent packages—enabling **slopsquatting**
+- **Over-confidence [18]:** developers with AI assistants wrote less secure code yet believed it was more secure
 
 </div>
 <div>
 
-### Guardrail pipeline
+### Four-stage IaC guardrail pipeline (Lab 7)
 
-<div class="flow" style="flex-direction:column; gap:6px;">
-  <div class="step warn"><b>1 · AI draft</b>Prompt includes our security requirements</div>
-  <div class="step"><b>2 · fmt + validate</b><code>terraform fmt</code>, <code>terraform validate</code></div>
-  <div class="step"><b>3 · Policy scan</b>Checkov or Trivy flags open ports, wildcards, no encryption</div>
-  <div class="step ok"><b>4 · Human review</b><code>terraform plan</code> reviewed in a pull request, then CI applies with a least-privilege role</div>
+<div class="flow" style="flex-direction:column; gap:6px; margin:6px 0;">
+  <div class="step warn"><b>1 · AI draft</b>Prompt specifies our D1–D4 security controls</div>
+  <div class="step"><b>2 · fmt + validate [20]</b><code>terraform fmt</code> and <code>terraform validate</code></div>
+  <div class="step"><b>3 · Policy scan [19]</b>Checkov or Trivy blocks open CIDRs, wildcards &amp; unencrypted S3</div>
+  <div class="step ok"><b>4 · Human PR review [20]</b>Peer-reviewed <code>terraform plan</code> applied by least-privilege CI</div>
 </div>
 
 </div>
 </div>
 
-<p class="src">Sources: Spracklen et al. (2025); Perry et al. (2023); Checkov (2025); HashiCorp (2025) Terraform documentation</p>
+<p class="src">Refs: [17] Spracklen et al. (USENIX Security 2025); [18] Perry et al. (ACM CCS 2023); [19] Checkov &amp; Trivy; [20] HashiCorp Terraform.</p>
 
 <!--
-AHMED: write your own speaker notes here (about 90 seconds).
-Key points:
-- AI tools can write a VPC or security group in seconds; that is useful.
-- But the code reflects whatever it learned, including insecure examples.
-- Explain package hallucination and why it is a supply-chain risk.
-- Our guardrail: treat AI output like a junior engineer's pull request.
+AHMED (7:15–8:45, ~201 words):
+AI coding assistants can generate a Terraform VPC, security group, or IAM policy in seconds, which is tempting under tight sprint deadlines. However, models reproduce insecure patterns from their training data—like opening SSH to 0.0.0.0/0, granting wildcard Action star permissions, or leaving S3 buckets public, all of which our Part 1 brief strictly forbids. Research shows two deeper risks. First, Spracklen and colleagues at USENIX Security 2025 tested 16 code LLMs across 576,000 samples and found that at least 5.2% of packages suggested by commercial models and 21.7% by open-source models did not exist. Attackers can register those invented names in a supply-chain attack called slopsquatting. Second, Perry and colleagues at ACM CCS 2023 showed developers using AI assistants wrote less secure code yet felt more confident it was secure. Our answer is to treat AI-generated Terraform like an untrusted junior pull request using a four-stage guardrail pipeline: start with an AI draft constrained by our security requirements, run terraform fmt and terraform validate, scan for misconfigurations with Checkov or Trivy, and require human review of the terraform plan before CI applies it using a least-privilege role. That covers operations and builds—now I'll hand over to Issa to examine the new threats and governance challenges AI introduces.
 -->
 
 ---
@@ -336,32 +348,28 @@ Key points:
 <div class="card risk">
 
 ### Attackers using AI
-- The NCSC assesses AI will **almost certainly** increase the volume and impact of cyber attacks
-- More convincing phishing and deepfake voice aimed at cloud admins
-- Faster reconnaissance of exposed cloud resources
+- **NCSC [21]:** AI will **almost certainly** (90–99%) raise cyber-attack volume and impact
+- **CSA Top Threats [22]:** misconfiguration, weak IAM &amp; insecure APIs remain top cloud risks—now exploited faster
+- Convincing phishing, deepfake voice aimed at admins, and automated cloud recon
 
 </div>
 <div class="card risk">
 
-### Attacks on AI systems (OWASP LLM Top 10, 2025)
-- **LLM01 Prompt injection:** hidden instructions in a document or web page
-- **LLM02 Sensitive information disclosure:** e.g. Samsung staff pasting source code into ChatGPT (2023)
-- **LLM04 Data and model poisoning**
-- **LLM06 Excessive agency:** an AI agent with too many permissions
-- **LLM10 Unbounded consumption:** "denial of wallet"
+### Attacks on AI systems (OWASP LLM Top 10 [23], ATLAS [25])
+- **LLM01 Prompt injection:** hidden instructions in docs or web pages
+- **LLM02 Info disclosure:** Samsung staff leaked source code into ChatGPT (2023) [24]
+- **LLM04 Data &amp; model poisoning:** corrupted training or RAG data
+- **LLM06 Excessive agency:** over-privileged AI agents (violates Lab 4 least privilege)
+- **LLM10 Unbounded consumption:** token / compute "denial of wallet"
 
 </div>
 </div>
 
-<p class="src">Sources: NCSC (2024); OWASP (2024) Top 10 for LLM Applications 2025; Gurman (2023); MITRE (2025) ATLAS</p>
+<p class="src">Refs: [21] NCSC (2024); [22] CSA Top Threats (2024); [23] OWASP LLM Top 10 (2025); [24] Gurman / Bloomberg (2023); [25] MITRE ATLAS.</p>
 
 <!--
-ISSA: write your own speaker notes here (about 70 seconds).
-Key points:
-- Two sides: AI helps attackers; AI systems are new targets.
-- Explain indirect prompt injection with one simple example.
-- Samsung case: data leaves the company through a public AI tool.
-- Excessive agency links straight back to least privilege from Lab 4.
+ISSA (8:45–9:55, ~152 words):
+Thank you, Ahmed. AI changes cloud security from two directions: attackers using AI, and attackers targeting AI systems themselves. On the first side, the UK National Cyber Security Centre assesses AI will almost certainly increase the volume and impact of cyber attacks by supercharging phishing, deepfake voice impersonation aimed at cloud administrators, and faster reconnaissance. Meanwhile, the Cloud Security Alliance's 2024 Top Threats report confirms that misconfiguration, weak IAM, and insecure APIs remain our biggest cloud exposures. On the second side, the OWASP Top 10 for LLM Applications 2025 and MITRE ATLAS map threats against models directly. LLM01 Prompt Injection hides malicious instructions inside documents a model reads. LLM02 Sensitive Information Disclosure was shown in 2023 when Samsung banned generative AI after engineers pasted proprietary source code into ChatGPT. Add LLM04 data poisoning, LLM06 excessive agency, which mirrors Lab 4's least-privilege lesson, and LLM10 unbounded consumption, or denial of wallet.
 -->
 
 ---
@@ -373,40 +381,37 @@ Key points:
 
 <div class="matrix">
   <div class="s1"><b>Scope 1</b>Consumer app<br>public chatbot</div>
-  <div class="s2"><b>Scope 2</b>Enterprise app<br>SaaS with AI features</div>
-  <div class="s3"><b>Scope 3</b>Pre-trained model<br>Bedrock API</div>
-  <div class="s4"><b>Scope 4</b>Fine-tuned model<br>own data on a base model</div>
-  <div class="s5"><b>Scope 5</b>Self-trained model<br>SageMaker AI</div>
+  <div class="s2"><b>Scope 2</b>Enterprise app<br>SaaS with AI</div>
+  <div class="s3"><b>Scope 3</b>Pre-trained API<br>Amazon Bedrock</div>
+  <div class="s4"><b>Scope 4</b>Fine-tuned model<br>own training data</div>
+  <div class="s5"><b>Scope 5</b>Self-trained<br>SageMaker AI</div>
 </div>
 <div class="gradient-bar"></div>
-<div class="gradient-label"><span>provider manages more</span><span>customer owns more: data, model, training pipeline</span></div>
+<div class="gradient-label"><span>provider manages more</span><span>customer owns more: data, model, training pipeline [26]</span></div>
 
-<div class="cols" style="margin-top:18px;">
+<div class="cols" style="margin-top:14px;">
 <div class="card">
 
-### Always the customer's job
-- Data classification and what goes into prompts
-- IAM: who can invoke which model
-- Logging, guardrails and checking outputs
+### Always the customer's job (Zero Trust [27])
+- Data classification &amp; what enters prompts
+- Per-request IAM &amp; private VPC endpoints (never implicit agent trust)
+- CloudTrail logging, guardrails &amp; output checks
 
 </div>
 <div class="card benefit">
 
-### Provider's job (e.g. Bedrock)
-- Physical, network and hosting security
-- AWS states Bedrock does not use prompts and completions to train AWS models or share them with third parties
+### Provider's job (e.g. Bedrock [26])
+- Physical, network and isolated model hosting
+- AWS confirms Bedrock does not use customer prompts or completions to train AWS models or share them with third parties
 
 </div>
 </div>
 
-<p class="src">Sources: AWS (2024) Generative AI Security Scoping Matrix; AWS (2025i) Bedrock data protection; AWS (n.d.) Shared Responsibility Model</p>
+<p class="src">Refs: [3] SageMaker AI; [26] AWS GenAI Security Scoping Matrix, Bedrock Data Protection &amp; Shared Responsibility; [27] NIST SP 800-207.</p>
 
 <!--
-ISSA: write your own speaker notes here (about 70 seconds).
-Key points:
-- Same model as the module's shared responsibility topic, applied to AI.
-- Moving from scope 1 to scope 5, the customer owns more.
-- Some things never move to the provider: data classification, IAM, logging.
+ISSA (9:55–11:05, ~157 words):
+Does AI replace the AWS Shared Responsibility Model? No—it shifts where the line sits. AWS's Generative AI Security Scoping Matrix divides deployments into five scopes, from Scope 1 public consumer chatbots and Scope 2 enterprise SaaS apps, to Scope 3 pre-trained APIs like Amazon Bedrock, Scope 4 fine-tuned models, and Scope 5 self-trained models in SageMaker AI. Moving from Scope 1 to Scope 5 gives your organisation more control, but also full ownership of training data, model weights, and pipelines. In Scope 3, AWS secures the hosting layer and confirms Bedrock does not use customer prompts or completions to train its models or share them with third-party providers. Yet three controls never leave the customer: data classification, IAM, and output logging and guardrails. Following NIST SP 800-207 Zero Trust Architecture, we must never trust an AI agent implicitly—every model invocation needs per-request IAM checks and private VPC endpoints.
 -->
 
 ---
@@ -417,33 +422,29 @@ Key points:
 # Governance, ethics and sustainability
 
 <div class="cols">
-<div>
+<div class="card">
 
-### Law and regulation
-- **UK GDPR (ICO guidance):** lawful basis, data minimisation, DPIA for high-risk AI processing, explainability, rights on automated decisions
-- **EU AI Act (Regulation (EU) 2024/1689):** risk-based. Prohibitions apply since Feb 2025 and general-purpose AI rules since Aug 2025. The 2026 Digital Omnibus moved high-risk obligations to Dec 2027 / Aug 2028
-- Relevant to a **global** company with EU clients
+### Law, standards and regulation
+- **UK GDPR (ICO) [29]:** lawful basis, data minimisation, mandatory DPIA, explainability and Art. 22 human review
+- **EU AI Act [30], [31]:** prohibitions (Feb 2025) &amp; GPAI rules (Aug 2025) apply; 2026 Digital Omnibus sets high-risk rules to **2 Dec 2027** (Annex III) &amp; **2 Aug 2028** (Annex I)
+- **ISO/IEC 27017 [32]:** defines shared CSP/CSC cloud security controls for global EU-serving firms
 
 </div>
-<div>
+<div class="card benefit">
 
 ### Ethics and sustainability
-- **Bias and transparency:** e.g. AI used for "trusted digital identities for new starters" must be fair, explainable and overseen by a human
-- **Energy:** data-centre demand set to roughly double by 2030 (IEA)
-- Choose efficient chips (Inferentia, Trainium), right-sized models and lower-carbon regions; track with the AWS Customer Carbon Footprint Tool
+- **Bias &amp; fairness:** scenario **"trusted digital identities for new starters"** demands bias audits, explainability and human oversight [29], [30]
+- **Energy [5]:** global data-centre demand projected to roughly double by 2030
+- Use **Trainium / Inferentia** [4], right-sized models, low-carbon regions and AWS carbon tracking
 
 </div>
 </div>
 
-<p class="src">Sources: ICO (2023); European Union (2024); Pinsent Masons (2026); IEA (2025)</p>
+<p class="src">Refs: [4] AWS Trainium &amp; Inferentia; [5] IEA (2025); [29] ICO; [30] EU AI Act 2024/1689; [31] Pinsent Masons (2026); [32] ISO/IEC 27017.</p>
 
 <!--
-ISSA: write your own speaker notes here (about 70 seconds).
-Key points:
-- UK GDPR still applies to any personal data in prompts or training sets.
-- EU AI Act timeline; why a global company cares.
-- Link to the scenario: identity checks for new starters are a fairness risk.
-- Sustainability is part of responsible cloud use, not an extra.
+ISSA (11:05–12:15, ~151 words):
+Finally, responsible cloud AI requires legal compliance, ethical oversight, and sustainable architecture. Under UK GDPR and ICO guidance, personal data in AI demands a lawful basis, data minimisation, a DPIA for high-risk processing, and Article 22 human review. ISO/IEC 27017 clarifies shared cloud controls, while the EU AI Act reaches global firms serving EU clients—prohibitions applied in February 2025 and GPAI rules in August 2025, with the 2026 Digital Omnibus shifting high-risk deadlines to December 2027 and August 2028. In our scenario, trusted digital identities for new starters carry clear fairness and bias risks requiring human oversight. On sustainability, the IEA projects data-centre electricity demand roughly doubling by 2030, so we should use efficient Trainium or Inferentia chips, lower-carbon regions, and AWS carbon-tracking tools. I'll now hand over to Omar for our six-team recommendations.
 -->
 
 ---
@@ -451,25 +452,29 @@ Key points:
 <!-- _header: "07 · Recommendations" -->
 <!-- _footer: "Presenter · Omar Fardin Aziz" -->
 
-# Recommendations for our company's six teams
+# Secure AI adoption across our six teams
 
-| Team | How to adopt AI securely |
-|---|---|
-| **DevOpsTeam** | AI-written Terraform only through pull requests, Checkov or Trivy scans and human plan review; predictive scaling for client workloads |
-| **RedTeam** | Test every AI feature against the OWASP LLM Top 10 and MITRE ATLAS before go-live |
-| **ComplianceTeam** | DPIAs for AI use; map AI systems to EU AI Act risk levels; run Macie on training-data buckets |
-| **D-TransformationTeam** | Build client GenAI on Bedrock through private VPC endpoints, with Guardrails and KMS-encrypted knowledge bases |
-| **SalesTeam** | Approved enterprise AI tools only; never paste client data into public chatbots (Scope 1) |
-| **AdministrativeTeam** | AI acceptable-use policy, deepfake and phishing awareness, budgets and tags for AI spend |
+<table class="compact">
+<thead>
+<tr><th>Team</th><th>Part 1 Placement &amp; IAM</th><th>Scenario Task</th><th>Secure AI Control</th></tr>
+</thead>
+<tbody>
+<tr><td>DevOpsTeam</td><td>Private (SSM/EIC) · Scoped IaC IAM</td><td>Client migrations &amp; automation</td><td>AI Terraform via PR, <code>validate</code>, Checkov/Trivy &amp; plan review [17]–[20]; predictive + target scaling [14]</td></tr>
+<tr><td>RedTeam</td><td>Isolated test subnet · Non-prod IAM</td><td>Anomaly &amp; threat resilience</td><td>Test AI features against OWASP LLM Top 10 &amp; MITRE ATLAS pre-release [23], [25]</td></tr>
+<tr><td>ComplianceTeam</td><td>Private (NAT only) · Audit read IAM</td><td>Regulatory &amp; audit oversight</td><td>DPIAs, EU AI Act risk mapping [29]–[31]; Amazon Macie scans on AI S3 buckets [10]</td></tr>
+<tr><td>D-TransformationTeam</td><td>Private subnet · <strong>Read + Write</strong> IAM</td><td>Build 3rd-party platforms</td><td>Bedrock via PrivateLink, Guardrails &amp; SSE-KMS Knowledge Bases [2], [8], [26]</td></tr>
+<tr><td>SalesTeam</td><td>Public (IGW/ALB) · <strong>Read-only</strong> IAM</td><td>Client cloud consultation</td><td>Approved enterprise AI only (Scope 2/3); block public chatbot pastes (Scope 1) [24], [26]</td></tr>
+<tr><td>AdministrativeTeam</td><td>Private/SSM + MFA · Governance IAM</td><td>Trusted starter IDs &amp; ops</td><td>Bias/human review on starter IDs [29]; deepfake awareness [21]; AI budgets &amp; tags [7]</td></tr>
+</tbody>
+</table>
 
-<div class="takeaway">Across all teams: GuardDuty with Extended Threat Detection, Security Hub, CloudTrail, and least-privilege <code>bedrock:InvokeModel</code> on named model ARNs only.</div>
+<div class="takeaway" style="font-size:18px; margin-top:10px;">Cross-cutting Zero Trust baseline [27]: GuardDuty Extended Threat Detection [9], Security Hub [12], CloudTrail [28], and least-privilege <code>bedrock:InvokeModel</code> on named ARNs only [2], [26].</div>
+
+<p class="src">Refs: [2], [7]–[10], [12], [14], [17]–[21], [23]–[31] · Aligned with Part 1 D1–D4 VPC, SG &amp; IAM matrix.</p>
 
 <!--
-OMAR: write your own speaker notes here (about 70 seconds).
-Key points:
-- Tie each recommendation back to the earlier sections.
-- Pick two rows to explain in detail; summarise the rest.
-- The cross-cutting line is the main message.
+OMAR (12:15–13:15, ~141 words):
+To bring this together, here is how our six teams adopt AI while keeping Part 1's network and IAM boundaries. I'll highlight two teams. First, our DevOpsTeam, automating secure client migrations: AI-drafted Terraform only ships through pull requests, Checkov or Trivy scans, and human plan review—never open SSH or wildcards. Second, our SalesTeam, in the public subnet with read-only IAM advising new clients: use approved enterprise AI only, never paste client data into public chatbots. For the remaining teams, RedTeam runs isolated OWASP and ATLAS tests; ComplianceTeam audits AI from their private subnet using Macie and DPIAs; D-TransformationTeam builds third-party Bedrock platforms via private endpoints; and AdministrativeTeam governs starter identities and AI budgets. Across all six teams, enforce one Zero Trust baseline: GuardDuty Extended Threat Detection, Security Hub, CloudTrail, and bedrock:InvokeModel on named ARNs only. Ali will now conclude our presentation.
 -->
 
 ---
@@ -480,73 +485,81 @@ Key points:
 # Conclusion and future trends
 
 <div class="cols">
-<div>
+<div class="card">
 
 ### What we found
-- AI makes the cloud **smarter**: faster detection, predictive scaling, faster builds
-- AI also **expands the attack surface**: models, prompts, data and agents
-- Shared responsibility does not disappear; it **shifts** with the service you choose
+- **Smarter cloud:** ML speeds threat detection [9], predictive scaling [14] and IaC delivery [20]
+- **Wider attack surface:** models, prompts, training data, hallucinated packages [17] and agents [23]
+- **Shifting responsibility:** provider controls shift by scope [26], but IAM, KMS and logging stay ours [27]
 
 </div>
-<div>
+<div class="card benefit">
 
 ### What comes next
-- **Agentic AI** operating cloud resources: least privilege matters more than ever
-- AI-assisted security operations as standard
-- Energy and chip supply limiting AI growth
-- Regulation maturing (EU AI Act high-risk rules from 2027)
+- **Agentic AI:** autonomous API agents demand strict Zero Trust ARNs [23], [27]
+- **AI-SecOps baseline:** ML triage + EventBridge containment with human approval [9]
+- **Energy &amp; chips:** ~945 TWh by 2030 [5] drives custom silicon [4]
+- **EU AI Act &amp; EKS:** Dec 2027 / Aug 2028 deadlines [30], [31]; containerised AI needs Inspector &amp; Pod Identity [3], [11]
 
 </div>
 </div>
 
-<div class="takeaway">Treat AI like any other cloud workload: least privilege, encryption, logging and human review.</div>
+<div class="takeaway">Treat AI like any cloud workload: Zero Trust least privilege, SSE-KMS encryption, CloudTrail logging and human review.</div>
+
+<p class="src">Refs: [3]–[5], [9], [11], [14], [17], [20], [23], [26], [27], [30], [31].</p>
 
 <!--
-ALI (about 40 seconds)
-To conclude. AI makes the cloud smarter: it detects threats faster, scales ahead of demand and speeds up building.
-But it also expands the attack surface, because models, prompts, data and AI agents are all new things to protect.
-Shared responsibility doesn't go away, it shifts depending on how much of the AI stack you take on.
-Looking ahead, AI agents that can change cloud resources themselves make least privilege even more important,
-and energy and regulation will shape how fast AI in the cloud can grow.
-Our main message: treat AI like any other cloud workload, with least privilege, encryption, logging and human review.
-Thank you. We're happy to take your questions.
+ALI (13:15–14:00, ~110 words):
+To conclude: AI makes cloud infrastructure smarter through ML threat detection, predictive scaling, and faster IaC builds, yet expands the attack surface across models, prompts, data, and agents. Shared responsibility never disappears; it simply shifts up and down the stack. Looking ahead, autonomous agentic AI makes Zero Trust least privilege critical, AI-SecOps will become standard, and energy and chip supply will constrain growth alongside the EU AI Act's 2027 and 2028 high-risk deadlines. Meanwhile, containerised AI workloads on Kubernetes and EKS will demand strict pod identity and image scanning. Treat AI like any cloud workload: least privilege, encryption, logging, and human review. Thank you. We're happy to take your questions.
 -->
 
 ---
 
-<!-- _header: "References (Harvard)" -->
-<!-- _footer: "Group 2 · Full list with access dates in references.md" -->
+<!-- _header: "References (IEEE)" -->
+<!-- _footer: "Group 2 · Full URLs and access dates in references.md" -->
 
-# References
+<h1 style="font-size:44px; margin-bottom:0.2em;">References</h1>
 
 <div class="refs">
 
-<p>AWS (2023) <em>Announcing Amazon EC2 Capacity Blocks for ML</em>. Available at: https://aws.amazon.com/ec2/capacityblocks/</p>
-<p>AWS (2024) <em>Generative AI Security Scoping Matrix</em>. Available at: https://aws.amazon.com/ai/security/generative-ai-scoping-matrix/</p>
-<p>AWS (2025a) <em>What is Amazon Bedrock?</em> Available at: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html</p>
-<p>AWS (2025b) <em>Amazon SageMaker AI</em>. Available at: https://aws.amazon.com/sagemaker-ai/</p>
-<p>AWS (2025c) <em>AWS Trainium</em>. Available at: https://aws.amazon.com/ai/machine-learning/trainium/</p>
-<p>AWS (2025d) <em>GuardDuty Extended Threat Detection</em>. Available at: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty-extended-threat-detection.html</p>
-<p>AWS (2025e) <em>What is Amazon Macie?</em> Available at: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html</p>
-<p>AWS (2025f) <em>What is Amazon Inspector?</em> Available at: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html</p>
-<p>AWS (2025g) <em>Predictive scaling for Amazon EC2 Auto Scaling</em>. Available at: https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html</p>
-<p>AWS (2025h) <em>Using CloudWatch anomaly detection</em>. Available at: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html</p>
-<p>AWS (2025i) <em>Data protection in Amazon Bedrock</em>. Available at: https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html</p>
-<p>AWS (n.d.) <em>Shared Responsibility Model</em>. Available at: https://aws.amazon.com/compliance/shared-responsibility-model/</p>
-<p>Checkov (2025) <em>Checkov documentation</em>. Available at: https://www.checkov.io/</p>
-<p>European Union (2024) Regulation (EU) 2024/1689 (Artificial Intelligence Act). <em>Official Journal of the European Union</em>, L series, 12 July.</p>
-<p>Gurman, M. (2023) 'Samsung bans staff's AI use after spotting ChatGPT data leak', <em>Bloomberg</em>, 2 May.</p>
-<p>HashiCorp (2025) <em>Terraform documentation</em>. Available at: https://developer.hashicorp.com/terraform/docs</p>
-<p>ICO (2023) <em>Guidance on AI and data protection</em>. Wilmslow: Information Commissioner's Office.</p>
-<p>IEA (2025) <em>Energy and AI</em>. Paris: International Energy Agency.</p>
-<p>MITRE (2025) <em>ATLAS: Adversarial Threat Landscape for AI Systems</em>. Available at: https://atlas.mitre.org/</p>
-<p>NCSC (2024) <em>The near-term impact of AI on the cyber threat</em>. London: National Cyber Security Centre.</p>
-<p>OWASP (2024) <em>OWASP Top 10 for LLM Applications 2025</em>. Available at: https://genai.owasp.org/llm-top-10/</p>
-<p>Perry, N., Srivastava, M., Kumar, D. and Boneh, D. (2023) 'Do users write more insecure code with AI assistants?', <em>Proceedings of ACM CCS 2023</em>, pp. 2785–2799.</p>
-<p>Pinsent Masons (2026) <em>Law delaying EU high-risk AI rules finalised</em>. Out-Law News.</p>
-<p>Spracklen, J. et al. (2025) 'We have a package for you! A comprehensive analysis of package hallucinations by code generating LLMs', <em>34th USENIX Security Symposium</em>, pp. 3687–3706.</p>
+<p>[1] AWS, "What is Amazon Q Business?," <em>AWS Docs</em>, 2025.</p>
+<p>[2] AWS, "What is Amazon Bedrock?," <em>AWS Docs</em>, 2025.</p>
+<p>[3] AWS, "SageMaker HyperPod &amp; Amazon EKS," <em>AWS Docs</em>, 2025.</p>
+<p>[4] AWS, "AWS Trainium &amp; Inferentia," <em>AWS ML</em>, 2025.</p>
+<p>[5] IEA, <em>Energy and AI</em>, Paris: IEA, 2025.</p>
+<p>[6] AWS, "Amazon EC2 Capacity Blocks for ML," <em>AWS</em>, 2023.</p>
+<p>[7] AWS, "Using AWS cost allocation tags," <em>AWS Docs</em>, 2025.</p>
+<p>[8] AWS, "Server-side encryption with KMS (SSE-KMS)," <em>AWS Docs</em>, 2025.</p>
+<p>[9] AWS, "GuardDuty Extended Threat Detection," <em>AWS Docs</em>, 2025.</p>
+<p>[10] AWS, "What is Amazon Macie?," <em>AWS Docs</em>, 2025.</p>
+<p>[11] AWS, "What is Amazon Inspector?," <em>AWS Docs</em>, 2025.</p>
+<p>[12] AWS, "Security Hub &amp; Security Hub CSPM," <em>AWS Docs</em>, 2025.</p>
+<p>[13] AWS, "Automating response with EventBridge, Lambda &amp; SSM," <em>AWS Docs</em>, 2025.</p>
+<p>[14] AWS, "Predictive scaling for EC2 Auto Scaling," <em>AWS Docs</em>, 2025.</p>
+<p>[15] AWS, "Using CloudWatch anomaly detection," <em>AWS Docs</em>, 2025.</p>
+<p>[16] Kubernetes, "Horizontal Pod Autoscaling," <em>K8s Docs</em>, 2025.</p>
+<p>[17] J. Spracklen et al., "Package hallucinations by code generating LLMs," <em>Proc. USENIX Security '25</em>, pp. 3687–3706, 2025.</p>
+<p>[18] N. Perry et al., "Do users write more insecure code with AI assistants?," <em>Proc. ACM CCS '23</em>, pp. 2785–2799, 2023.</p>
+<p>[19] Palo Alto Networks &amp; Aqua Security, <em>Checkov &amp; Trivy Terraform Docs</em>, 2025.</p>
+<p>[20] HashiCorp, <em>Terraform Documentation</em>, 2025.</p>
+<p>[21] NCSC, <em>The near-term impact of AI on the cyber threat</em>, London: NCSC, 2024.</p>
+<p>[22] CSA, <em>Top Threats to Cloud Computing 2024</em>, Cloud Security Alliance, 2024.</p>
+<p>[23] OWASP, <em>Top 10 for LLM Applications 2025</em>, OWASP GenAI, 2024.</p>
+<p>[24] M. Gurman, "Samsung bans staff's AI use after ChatGPT leak," <em>Bloomberg</em>, May 2, 2023.</p>
+<p>[25] MITRE, <em>ATLAS: Adversarial Threat Landscape for AI Systems</em>, 2025.</p>
+<p>[26] AWS, <em>GenAI Security Scoping Matrix, Bedrock Data Protection &amp; Shared Responsibility</em>, 2024/2025.</p>
+<p>[27] S. Rose et al., "Zero Trust Architecture," <em>NIST SP 800-207</em>, Aug. 2020.</p>
+<p>[28] AWS, "What is AWS CloudTrail?," <em>AWS Docs</em>, 2025.</p>
+<p>[29] ICO, <em>Guidance on AI and data protection</em>, Wilmslow: ICO, 2023.</p>
+<p>[30] European Union, "Regulation (EU) 2024/1689 (AI Act)," <em>OJEU</em>, Jul. 2024.</p>
+<p>[31] Pinsent Masons, "Law delaying EU high-risk AI rules finalised," <em>Out-Law</em>, 2026.</p>
+<p>[32] ISO, <em>ISO/IEC 27017:2015 Cloud security controls</em>, Dec. 2015.</p>
 
 </div>
+
+<!--
+Reference slide (shown, not presented verbally). Full URLs, DOIs and access dates (4 December 2026) are in references.md.
+-->
 
 ---
 
@@ -555,11 +568,27 @@ Thank you. We're happy to take your questions.
 
 # Who did what
 
-| Member | Responsibilities | Contributed |
-|---|---|---|
-| **Ali Ganji** (group lead) | Planning and task split, GitHub repo, slide theme and structure, introduction, AI services in the cloud, conclusion, final PDF upload | [confirm] |
-| **Omar Fardin Aziz** | Research and slides: AI for cloud security, automated response, recommendations for the six teams | [confirm] |
-| **Ahmed Layan** | Research and slides: AIOps and predictive scaling, AI-generated Terraform and guardrails | [confirm] |
-| **Issa Amtot** | Research and slides: new threats, shared responsibility for AI, governance, ethics and sustainability | [confirm] |
+<!--
+BEFORE FINAL MOODLE UPLOAD (Sun 6 Dec, 22:00):
+Update the "Contributed" column below for each member:
+- Replace "Pending confirmation" with "Yes" for every member who reviewed/contributed and is presenting.
+- Replace "Pending confirmation" with "None" for any member who did not contribute (per module leader's 24 Nov 2026 announcement).
+-->
 
-<p>AI use declaration: a generative AI tool was used to help plan the project and draft the first slide outline. All content was checked against the cited sources and rewritten by the group. Details in <code>docs/ai-use-declaration.md</code>.</p>
+| Member | Student ID | Responsibilities | Contributed |
+|---|---|---|---|
+| **Ali Ganji** (group lead) | Z23599848 | Planning, private GitHub repo, theme &amp; SVG visuals, Slides 1–4 &amp; 13, IEEE refs, final PDF build | Pending confirmation |
+| **Omar Fardin Aziz** | A00025727 | Research &amp; delivery: AI for cloud security, SOAR response, six-team recommendations (Slides 5, 6, 12) | Pending confirmation |
+| **Ahmed Layan** | A00035389 | Research &amp; delivery: AIOps, predictive scaling, AI-generated Terraform &amp; guardrails (Slides 7, 8) | Pending confirmation |
+| **Issa Amtot** | A00015038 | Research &amp; delivery: New AI threats, shared responsibility, UK GDPR/EU AI Act &amp; sustainability (Slides 9–11) | Pending confirmation |
+
+<div class="card" style="margin-top:14px;">
+
+### AI use declaration
+Generative AI assistants (Claude and Gemini / Antigravity) were used during planning to structure the GitHub repository, summarise the module brief and lectures, refine slide visuals, and draft speaker notes. Every statistic, technical claim, legal date, and citation (`[1]`–`[32]`) was independently verified against official AWS, IEA, NCSC, NIST, OWASP, ICO, and EU sources (`docs/ai-use-declaration.md`).
+
+</div>
+
+<!--
+Contributions & AI Use Declaration slide (shown, not presented verbally). Update "Pending confirmation" to "Yes" or "None" before final Moodle PDF upload.
+-->

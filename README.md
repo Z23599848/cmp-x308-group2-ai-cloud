@@ -1,75 +1,51 @@
 # Group 2: The Impact of AI on Cloud Computing
 
-CMP020X308A Secure Cloud Computing, Coursework Portfolio 2, **Part 2 (group presentation, 20 marks)**.
-University of Roehampton, Autumn 2026. Module tutor: Dr Hadis Rezaei.
+**CMP020X308A Secure Cloud Computing — Coursework Portfolio 2, Part 2 (Group Presentation, 20 marks)**  
+University of Roehampton, Autumn 2026 · Module Tutor: Dr Hadis Rezaei  
+Live Presentation: **Tuesday 8 December 2026, 14:00 · Room DB117** · Moodle PDF Deadline: **Monday 7 December 2026, 12:00 AM**
 
-This is a private repo for our group. All of our slides, research and planning are in it, so the
-commit history shows who contributed what.
+Private repository for Group 2 (`https://github.com/Z23599848/cmp-x308-group2-ai-cloud`). All slides, speaker scripts, research notes, Q&A preparation, and PDF build outputs live here.
 
-## Key dates
+## Group 2 Roster & Presenting Split (~14:00 scripted, 15:00 limit)
 
-| When | What | Owner |
-|---|---|---|
-| **Sat 5 Dec, 18:00** | Your section's slides, speaker notes and sources merged into `main` | Everyone |
-| **Sun 6 Dec, 14:00** | Online run-through (full 15 minutes, timed) | Everyone |
-| **Sun 6 Dec, 22:00** | Final PDF uploaded to Moodle ("Coursework 2 - Presentation File - Submission"). Moodle closes **Mon 7 Dec 00:00** | Ali |
-| **Tue 8 Dec, 14:00** | Live presentation in the Week 11 session, DB117. 15 minutes plus questions | Everyone |
+| Member | Student ID | Slides | Section | Scripted Time |
+|---|---|---|---|---|
+| **Ali Ganji** (group lead) | `Z23599848` | 1–4, 13 | Title, introduction, AI services & IEA infrastructure, conclusion | ~3:45 |
+| **Omar Fardin Aziz** | `A00025727` | 5, 6, 12 | AI for cloud security, automated SOAR response, six-team recommendations | ~3:45 |
+| **Ahmed Layan** | `A00035389` | 7, 8 | AIOps predictive scaling, AI-generated Terraform & guardrails | ~3:00 |
+| **Issa Amtot** | `A00015038` | 9, 10, 11 | New threats, shared responsibility & Zero Trust, governance/sustainability | ~3:30 |
 
-Every member has to present. If you are absent without approved mitigating circumstances, you get
-no presentation marks.
+Slides **14** (IEEE References `[1]`–`[32]`) and **15** (Contributions & AI Use Declaration) are displayed rather than presented verbally.
 
-## Who presents what (about 15 minutes in total)
+## Repository Layout
 
-| Member | Slides | Section | Time |
-|---|---|---|---|
-| **Ali Ganji** (group lead) | 1–4, 13 | Title, introduction, AI services in the cloud, conclusion | ~4:00 |
-| **Omar Fardin Aziz** | 5, 6, 12 | AI for cloud security, automated response, recommendations | ~4:00 |
-| **Ahmed Layan** | 7, 8 | AIOps and predictive scaling, AI-generated Terraform | ~3:00 |
-| **Issa Amtot** | 9, 10, 11 | New threats, shared responsibility for AI, governance | ~3:30 |
-
-The References (14) and Contributions (15) slides are shown but not presented.
-
-## Repo layout
-
-```
-slides/deck.md              the presentation (Marp markdown). Speaker notes are in HTML comments
-slides/themes/signal.css    slide design
-research/                   one research file per section, with sources and Q&A prep
-references.md               master reference list (Harvard), with access dates
-docs/team-plan.md           roles, how we work, timeline, decisions
-docs/brief-summary.md       what the marking scheme asks for
-docs/delivery-and-qa.md     rehearsal checklist and likely questions
-docs/ai-use-declaration.md  honest record of any AI tool use (required by the brief)
-dist/                       latest built PDF (view this if you don't want to build)
+```text
+slides/deck.md                                                        Marp presentation (15 slides + timed speaker scripts)
+slides/themes/signal.css                                              Custom 16:9 Swiss/editorial slide theme + SVG/table styling
+dist/AliGanji_OmarAziz_AhmedLayan_IssaAmtot_Portfolio2_Presentation.pdf  Ready-to-upload Moodle PDF
+references.md                                                         Verified IEEE master bibliography ([1]–[32])
+research/                                                             Section deep-dives (01–04)
+docs/brief-summary.md                                                 Marking rubric & module alignment summary
+docs/team-plan.md                                                     Roles, deadlines & collaboration workflow
+docs/delivery-and-qa.md                                               Timed handover script & 16-question Examiner Q&A Playbook
+docs/ai-use-declaration.md                                            Running AI assistance declaration
+docs/kickoff-message.md                                               Group kickoff email template
+scripts/build.sh                                                      Local & CI Marp build script (PDF + PPTX)
 ```
 
-## How to contribute (short version)
-
-1. Pick up your issue on the **Issues** tab. Each one has a checklist.
-2. Make a branch named after you, e.g. `omar/ai-security`.
-3. Edit **your** slides in `slides/deck.md` and **your** file in `research/`. Write the speaker
-   notes in your own words.
-4. Open a pull request. Ali reviews it and merges. GitHub Actions builds the PDF so you can check it.
-
-You can do all of this in the browser. Open the file on GitHub, click the pencil icon, and choose
-"Create a new branch" when you commit. The full guide is in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Build the slides locally (optional)
+## Build Locally
 
 ```bash
-npm install
-npm run build        # writes dist/Group2_Portfolio2_Presentation.pdf and .pptx
-npm run preview      # live preview at http://localhost:8080
+npm ci
+npm run build        # outputs PDF and rehearsal PPTX into dist/
+npm run preview      # live slide server at http://localhost:8080
 ```
 
-## Marking scheme (20 marks)
+## Marking Scheme (20 Marks)
 
 | Criterion | Marks |
 |---|---|
 | Content, research depth, real cloud examples | 6 |
 | Critical analysis of benefits, risks and security implications | 4 |
 | Structure, slide design, referencing | 3 |
-| Delivery, time management, every member's contribution, answering questions | 7 |
-
-**If the build hangs on macOS:** Marp is launching your everyday Chrome. Point it at a separate
-headless browser instead, e.g. `export CHROME_PATH=/path/to/chrome-headless-shell`, then build again.
+| Delivery, time management, every member's contribution, Q&A response | 7 |

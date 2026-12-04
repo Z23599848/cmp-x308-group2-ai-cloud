@@ -1,46 +1,22 @@
-# 02 · AI for cloud security
+# 02 · AI for cloud security & six-team recommendations
 
-**Owner:** Omar Fardin Aziz · **Slides:** 5, 6 · **Time:** about 3:00
+**Owner:** Omar Fardin Aziz (`A00025727`) · **Slides:** 5, 6, 12 · **Time:** ~3:45 total (2:45 security + 1:00 recommendations)
 
-> Starter notes from Ali so you're not starting from zero. Please check each source, add your
-> own example, and write the speaker notes in `slides/deck.md` in your own words.
-
-## Starting points
+## Key points
 
 ### Slide 5: ML inside AWS security services
-- **GuardDuty** analyses CloudTrail management events, VPC Flow Logs and DNS logs. It uses threat
-  intelligence plus anomaly detection (ML) to flag things like crypto-mining, credential misuse,
-  or unusual API calls from new locations.
-- **Extended Threat Detection** (AWS 2025d) correlates signals across data sources, resources and
-  time into one **attack sequence** finding. These are rated **Critical**, include a timeline,
-  are mapped to MITRE ATT&CK, and come with remediation guidance. It's on by default at no extra
-  cost. S3 attack sequences need S3 Protection enabled.
-- **Macie** uses ML and pattern matching to find sensitive data (PII, credentials) in S3. We used
-  it in Lab 3.
-- **Inspector**: automated, continuous vulnerability scanning of EC2, container images and Lambda.
-- **Security Hub**: aggregates findings and runs best-practice checks (e.g. AWS Foundational
-  Security Best Practices, CIS).
+- **Amazon GuardDuty** `[9]`: agentless detection baselining CloudTrail management events, VPC Flow Logs, and DNS logs.
+- **GuardDuty Extended Threat Detection** `[9]`: correlates weak signals across resources over a **24-hour rolling window** into a single **Critical** attack-sequence finding mapped to MITRE ATT&CK with remediation guidance. Requires **S3 Protection** enabled for S3 data attack sequences.
+- **Amazon Macie** `[10]`: ML + pattern matching for PII/credentials in S3 (practised in **Lab 3**).
+- **Amazon Inspector** `[11]`: continuous CVE scanning across EC2, Lambda, and **ECR container images** (links **Week 1** hardening and **Week 10** Docker/Kubernetes workloads).
+- **AWS Security Hub CSPM** `[12]`: aggregates findings and benchmarks posture against **CIS, AWS FSBP, and NIST SP 800-53**.
 
-### Slide 6: automated response
-- Typical pattern: GuardDuty → Security Hub → EventBridge rule → Lambda or Systems Manager
-  Automation → quarantine (swap the security group), revoke the role session, snapshot for
-  forensics → SNS notification.
-- Critical angle: false positives can cause outages, attackers adapt, coverage depends on what's
-  enabled, and a human should approve destructive steps.
+### Slide 6: Event-driven automated response (SOAR)
+- **Pipeline:** GuardDuty `[9]` → Security Hub `[12]` → **Amazon EventBridge** rule → **AWS Lambda / SSM Automation** `[13]` (swap into quarantine SG mirroring **D2** per-team SGs; revoke IAM role sessions; snapshot EBS) → **Amazon SNS** alert + **human-in-the-loop gate** before destructive termination.
+- **Critical trade-offs:** automated containment responds in seconds 24/7, but false positives risk production outages, attackers use low-and-slow evasion, and disabled log sources create blind spots.
 
-## Ideas to make it yours
-- Pick **one** example finding and walk it through the whole flow.
-- Connect it to our D2 per-team security groups: a "quarantine SG" with no inbound or outbound rules.
-
-## Q&A prep
-- *What can GuardDuty miss?* Activity in sources that aren't enabled, slow attacks that look
-  normal, and insider misuse that stays inside the allowed permissions.
-- *Why not automate everything?* An automated mistake can take down production; keep human
-  approval for destructive actions.
-
-## Slide 12: recommendations (also yours)
-Use the table in the deck. Pick two teams to explain in detail (e.g. DevOpsTeam and
-SalesTeam) and summarise the rest. End with the cross-cutting baseline line.
+### Slide 12: Six-team recommendations (Part 1 alignment)
+- Maps `DevOpsTeam`, `RedTeam`, `ComplianceTeam`, `D-TransformationTeam`, `SalesTeam`, and `AdministrativeTeam` directly to their Part 1 D1–D4 subnets, security groups, and IAM permissions, anchored by a cross-cutting **Zero Trust** `[27]` baseline (GuardDuty `[9]`, Security Hub `[12]`, CloudTrail `[28]`, and `bedrock:InvokeModel` on named ARNs `[2]`, `[26]`).
 
 ## Sources
-AWS 2025d, e, f; Amazon EventBridge and AWS Lambda documentation (add exact pages if you use them).
+IEEE `[2]`, `[7]`–`[10]`, `[12]`, `[13]`, `[26]`–`[28]` in `references.md`.
