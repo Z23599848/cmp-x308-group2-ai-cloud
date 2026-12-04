@@ -1,0 +1,13 @@
+{
+  "name": "cmp-x308-group2-ai-cloud",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Group 2 presentation: The Impact of AI on Cloud Computing (CMP020X308A Portfolio 2, Part 2)",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "preview": "marp --server slides/"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+# Marp CLI configuration shared by local builds and CI
+html: true
+allowLocalFiles: true
+themeSet:
+  - ./slides/themes

@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+*.log
+# Keep the latest PDF in dist/ so everyone can view it without building.
+dist/*.pptx
