@@ -118,26 +118,26 @@ Cloud providers deliver AI as a four-layer stack, and on AWS it starts with infr
 <div class="viz-box">
 <p class="kicker" style="margin-bottom:6px;">Global data-centre electricity (IEA Base Case) (IEA, 2025)</p>
 <svg viewBox="0 0 380 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IEA data-centre electricity demand 2024 to 2030">
-  <rect x="0" y="0" width="380" height="210" fill="#fffdf8"/>
-  <line x1="48" y1="162" x2="352" y2="162" stroke="#d6cfbf" stroke-width="1.5"/>
-  <line x1="48" y1="92" x2="352" y2="92" stroke="#ebe6d9" stroke-width="1" stroke-dasharray="4 4"/>
-  <line x1="48" y1="36" x2="352" y2="36" stroke="#ebe6d9" stroke-width="1" stroke-dasharray="4 4"/>
-  <text x="42" y="166" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">0</text>
-  <text x="42" y="96" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">500</text>
-  <text x="42" y="40" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">1000</text>
-  <rect x="86" y="104" width="76" height="58" rx="3" fill="#127a5b"/>
-  <text x="124" y="96" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#127a5b">415 TWh</text>
-  <text x="124" y="180" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" fill="#0e1726">2024</text>
-  <text x="124" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">~1.5% global</text>
-  <rect x="230" y="30" width="76" height="132" rx="3" fill="#b3261e"/>
-  <text x="268" y="22" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="19" fill="#b3261e">945 TWh</text>
-  <text x="268" y="180" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-weight="600" font-size="13" fill="#0e1726">2030 (proj.)</text>
-  <text x="268" y="196" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">~3% · +15%/yr</text>
-  <path d="M168 112 Q198 66 224 58" fill="none" stroke="#a8661a" stroke-width="2" stroke-dasharray="4 3"/>
-  <polygon points="224,58 216,55 218,63" fill="#a8661a"/>
-  <text x="195" y="54" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#a8661a">~50% AI</text>
+  <rect x="0" y="0" width="380" height="210" fill="transparent"/>
+  <line x1="48" y1="162" x2="352" y2="162" stroke="#d4d4d8" stroke-width="1.5"/>
+  <line x1="48" y1="92" x2="352" y2="92" stroke="#e5e5e5" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="48" y1="36" x2="352" y2="36" stroke="#e5e5e5" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="42" y="166" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#6e6e80">0</text>
+  <text x="42" y="96" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#6e6e80">500</text>
+  <text x="42" y="40" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#6e6e80">1000</text>
+  <rect x="86" y="104" width="76" height="58" rx="4" fill="#10a37f"/>
+  <text x="124" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="19" fill="#10a37f">415 TWh</text>
+  <text x="124" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill="#0d0d0d">2024</text>
+  <text x="124" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6e6e80">~1.5% global</text>
+  <rect x="230" y="30" width="76" height="132" rx="4" fill="#dc2626"/>
+  <text x="268" y="22" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="19" fill="#dc2626">945 TWh</text>
+  <text x="268" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill="#0d0d0d">2030 (proj.)</text>
+  <text x="268" y="196" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6e6e80">~3% · +15%/yr</text>
+  <path d="M168 112 Q198 66 224 58" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="224,58 216,55 218,63" fill="#d97706"/>
+  <text x="195" y="54" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#d97706">~50% AI</text>
 </svg>
-<p style="font-size:13.5px; color:#5b6474; margin:6px 0 0;">Accelerated AI servers grow ~30%/yr, over 4x faster than overall electricity demand (IEA, 2025).</p>
+<p style="font-size:13.5px; color:#6e6e80; margin:6px 0 0;">Accelerated AI servers grow ~30%/yr, over 4x faster than overall electricity demand (IEA, 2025).</p>
 </div>
 </div>
 
@@ -179,41 +179,41 @@ Thanks, Ali. Even before an organisation deploys its own models, machine learnin
 
 <div class="viz-box" style="margin-bottom:14px; padding:10px 14px;">
 <svg viewBox="0 0 1080 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Event-driven SOAR pipeline from GuardDuty to SNS and human gate">
-  <rect x="0" y="0" width="1080" height="128" fill="#fffdf8"/>
-  <rect x="8" y="10" width="188" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
-  <rect x="8" y="10" width="188" height="5" fill="#b3261e"/>
-  <text x="20" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">1. Detect</text>
-  <text x="20" y="60" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">GuardDuty flags</text>
-  <text x="20" y="79" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">unusual EC2 role</text>
-  <text x="20" y="98" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">API calls (AWS, 2025d)</text>
-  <text x="210" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#5b6474">→</text>
-  <rect x="226" y="10" width="188" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
-  <rect x="226" y="10" width="188" height="5" fill="#243044"/>
-  <text x="238" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">2. Aggregate</text>
-  <text x="238" y="60" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">Security Hub scores</text>
-  <text x="238" y="79" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">and prioritises the</text>
-  <text x="238" y="98" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">finding (AWS, 2025j)</text>
-  <text x="428" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#5b6474">→</text>
-  <rect x="444" y="10" width="188" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
-  <rect x="444" y="10" width="188" height="5" fill="#243044"/>
-  <text x="456" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">3. Route</text>
-  <text x="456" y="60" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">EventBridge rule</text>
-  <text x="456" y="79" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">matches Critical /</text>
-  <text x="456" y="98" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">High sev. (AWS, 2025a)</text>
-  <text x="646" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#5b6474">→</text>
-  <rect x="662" y="10" width="204" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
-  <rect x="662" y="10" width="204" height="5" fill="#127a5b"/>
-  <text x="674" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">4. Contain</text>
-  <text x="674" y="60" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">Lambda / SSM swaps</text>
-  <text x="674" y="79" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">quarantine SG &amp; revokes</text>
-  <text x="674" y="98" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">sessions (AWS, 2025a)</text>
-  <text x="880" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="22" fill="#5b6474">→</text>
-  <rect x="896" y="10" width="176" height="106" rx="4" fill="#fffdf8" stroke="#d6cfbf"/>
-  <rect x="896" y="10" width="176" height="5" fill="#a8661a"/>
-  <text x="908" y="38" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" fill="#0e1726">5. Notify &amp; Gate</text>
-  <text x="908" y="60" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">SNS alerts on-call;</text>
-  <text x="908" y="79" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">human approves</text>
-  <text x="908" y="98" font-family="IBM Plex Sans, sans-serif" font-size="13" fill="#243044">action (AWS, 2025a)</text>
+  <rect x="0" y="0" width="1080" height="128" fill="transparent"/>
+  <rect x="8" y="10" width="188" height="106" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+  <rect x="8" y="10" width="188" height="4" rx="2" fill="#dc2626"/>
+  <text x="20" y="38" font-family="Inter, sans-serif" font-weight="600" font-size="17" fill="#0d0d0d">1. Detect</text>
+  <text x="20" y="60" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">GuardDuty flags</text>
+  <text x="20" y="79" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">unusual EC2 role</text>
+  <text x="20" y="98" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">API calls (AWS, 2025d)</text>
+  <text x="210" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#6e6e80">→</text>
+  <rect x="226" y="10" width="188" height="106" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+  <rect x="226" y="10" width="188" height="4" rx="2" fill="#0d0d0d"/>
+  <text x="238" y="38" font-family="Inter, sans-serif" font-weight="600" font-size="17" fill="#0d0d0d">2. Aggregate</text>
+  <text x="238" y="60" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">Security Hub scores</text>
+  <text x="238" y="79" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">and prioritises the</text>
+  <text x="238" y="98" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">finding (AWS, 2025j)</text>
+  <text x="428" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#6e6e80">→</text>
+  <rect x="444" y="10" width="188" height="106" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+  <rect x="444" y="10" width="188" height="4" rx="2" fill="#0d0d0d"/>
+  <text x="456" y="38" font-family="Inter, sans-serif" font-weight="600" font-size="17" fill="#0d0d0d">3. Route</text>
+  <text x="456" y="60" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">EventBridge rule</text>
+  <text x="456" y="79" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">matches Critical /</text>
+  <text x="456" y="98" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">High sev. (AWS, 2025a)</text>
+  <text x="646" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#6e6e80">→</text>
+  <rect x="662" y="10" width="204" height="106" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+  <rect x="662" y="10" width="204" height="4" rx="2" fill="#10a37f"/>
+  <text x="674" y="38" font-family="Inter, sans-serif" font-weight="600" font-size="17" fill="#0d0d0d">4. Contain</text>
+  <text x="674" y="60" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">Lambda / SSM swaps</text>
+  <text x="674" y="79" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">quarantine SG &amp; revokes</text>
+  <text x="674" y="98" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">sessions (AWS, 2025a)</text>
+  <text x="880" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" fill="#6e6e80">→</text>
+  <rect x="896" y="10" width="176" height="106" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+  <rect x="896" y="10" width="176" height="4" rx="2" fill="#d97706"/>
+  <text x="908" y="38" font-family="Inter, sans-serif" font-weight="600" font-size="17" fill="#0d0d0d">5. Notify &amp; Gate</text>
+  <text x="908" y="60" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">SNS alerts on-call;</text>
+  <text x="908" y="79" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">human approves</text>
+  <text x="908" y="98" font-family="Inter, sans-serif" font-size="12.5" fill="#353740">action (AWS, 2025a)</text>
 </svg>
 </div>
 
@@ -271,23 +271,23 @@ Detection alone is not enough when cloud attacks unfold in minutes, so teams pai
 <div class="viz-box">
 <p class="kicker" style="margin-bottom:6px;">Scaling timing: Reactive vs Predictive (AWS, 2025f)</p>
 <svg viewBox="0 0 380 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reactive target tracking lag versus ML predictive scaling ahead of load">
-  <rect x="0" y="0" width="380" height="230" fill="#fffdf8"/>
-  <line x1="42" y1="184" x2="360" y2="184" stroke="#d6cfbf" stroke-width="1.5"/>
-  <line x1="42" y1="30" x2="42" y2="184" stroke="#d6cfbf" stroke-width="1.5"/>
-  <text x="195" y="204" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">Time (daily traffic peak)</text>
-  <text x="16" y="108" text-anchor="middle" transform="rotate(-90 16 108)" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5b6474">Capacity / Load</text>
-  <path d="M46 160 L96 158 C122 156 140 62 172 56 C206 50 230 58 258 152 L352 158" fill="none" stroke="#0e1726" stroke-width="2.5"/>
-  <path d="M46 154 L90 152 C110 148 122 48 158 46 L256 46 C270 46 280 148 352 148" fill="none" stroke="#127a5b" stroke-width="2.5"/>
-  <path d="M46 164 L148 164 L154 78 L272 78 L286 164 L352 164" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4"/>
-  <text x="160" y="114" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#b3261e">Warm-up lag</text>
-  <line x1="54" y1="18" x2="76" y2="18" stroke="#0e1726" stroke-width="2.5"/>
-  <text x="82" y="22" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#0e1726">Actual load</text>
-  <line x1="158" y1="18" x2="180" y2="18" stroke="#127a5b" stroke-width="2.5"/>
-  <text x="186" y="22" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#127a5b">Predictive</text>
-  <line x1="258" y1="18" x2="280" y2="18" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4"/>
-  <text x="286" y="22" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#b3261e">Reactive</text>
+  <rect x="0" y="0" width="380" height="230" fill="transparent"/>
+  <line x1="42" y1="184" x2="360" y2="184" stroke="#d4d4d8" stroke-width="1.5"/>
+  <line x1="42" y1="30" x2="42" y2="184" stroke="#d4d4d8" stroke-width="1.5"/>
+  <text x="195" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#6e6e80">Time (daily traffic peak)</text>
+  <text x="16" y="108" text-anchor="middle" transform="rotate(-90 16 108)" font-family="JetBrains Mono, monospace" font-size="11" fill="#6e6e80">Capacity / Load</text>
+  <path d="M46 160 L96 158 C122 156 140 62 172 56 C206 50 230 58 258 152 L352 158" fill="none" stroke="#0d0d0d" stroke-width="2.5"/>
+  <path d="M46 154 L90 152 C110 148 122 48 158 46 L256 46 C270 46 280 148 352 148" fill="none" stroke="#10a37f" stroke-width="2.5"/>
+  <path d="M46 164 L148 164 L154 78 L272 78 L286 164 L352 164" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="160" y="114" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#dc2626">Warm-up lag</text>
+  <line x1="54" y1="18" x2="76" y2="18" stroke="#0d0d0d" stroke-width="2.5"/>
+  <text x="82" y="22" font-family="Inter, sans-serif" font-size="11" fill="#0d0d0d">Actual load</text>
+  <line x1="158" y1="18" x2="180" y2="18" stroke="#10a37f" stroke-width="2.5"/>
+  <text x="186" y="22" font-family="Inter, sans-serif" font-size="11" fill="#10a37f">Predictive</text>
+  <line x1="258" y1="18" x2="280" y2="18" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="286" y="22" font-family="Inter, sans-serif" font-size="11" fill="#dc2626">Reactive</text>
 </svg>
-<p style="font-size:13px; color:#5b6474; margin:4px 0 0;">Predictive scaling handles recurring peaks; target tracking handles scale-in and unexpected spikes (AWS, 2025f).</p>
+<p style="font-size:13px; color:#6e6e80; margin:4px 0 0;">Predictive scaling handles recurring peaks; target tracking handles scale-in and unexpected spikes (AWS, 2025f).</p>
 </div>
 </div>
 
