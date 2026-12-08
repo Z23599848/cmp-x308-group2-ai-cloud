@@ -11,8 +11,8 @@ your work from **your own GitHub account**.
    an issue.
 2. **Write your own words.** Speaker notes are what you will say, so write them the way you speak.
    Don't paste text from websites or AI tools into the notes.
-3. **Reference everything.** Every claim, number and image needs a numbered IEEE source in `references.md`,
-   with an access date.
+3. **Reference everything.** Every claim, number and image needs a Harvard source in `references.md`,
+   with a URL and access date.
 4. **Small pull requests, early.** It's better to push a rough version on Friday than a perfect
    one on Sunday night.
 5. **Never commit secrets.** No AWS keys, passwords or personal data, ever.

@@ -18,7 +18,7 @@ Total scripted presentation time: **~14:00** (leaving ~1:00 safety margin under 
 | **Fri 4 Dec** | Repo setup, module mastery audit, upgraded 15-slide deck with inline SVGs, full timed speaker notes, and 16-question Q&A playbook |
 | **Sat 5 Dec, 18:00** | Omar, Ahmed, and Issa review their slides/scripts, confirm accuracy, and submit PRs or email confirmations |
 | **Sun 6 Dec, 14:00** | Timed online run-through (target ≤ 14:30) |
-| **Sun 6 Dec, 22:00** | Ali updates Slide 15 (`Yes` / `None` per contributor), builds final PDF, and uploads `AliGanji_OmarAziz_AhmedLayan_IssaAmtot_Portfolio2_Presentation.pdf` to Moodle (closes **Mon 7 Dec 00:00**) |
+| **Sun 6 Dec, 22:00** | Ali updates Slide 15 (`Yes` / `None` per contributor), builds final PDF, and uploads `Group2_Portfolio2_Presentation.pdf` to Moodle (closes **Mon 7 Dec 00:00**) |
 | **Tue 8 Dec, 14:00** | Live presentation + Q&A in Week 11 session, **DB117** |
 
 ## Ground rules

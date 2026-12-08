@@ -127,14 +127,14 @@ section code {
 
 /* ---------- Dense table variant (Slide 12) ---------- */
 table.compact {
-  font-size: 15px;
-  line-height: 1.24;
+  font-size: 14px;
+  line-height: 1.22;
 }
 table.compact th {
-  padding: 6px 9px;
+  padding: 5px 8px;
 }
 table.compact td {
-  padding: 5px 9px;
+  padding: 4.5px 8px;
 }
 table.compact td:first-child {
   white-space: nowrap;
@@ -288,14 +288,35 @@ section.lead .kicker { color: var(--benefit-soft); }
   color: var(--muted);
 }
 
+section.refs-slide {
+  padding: 46px 44px 44px;
+}
+section.refs-slide header {
+  top: 20px;
+  left: 44px;
+}
+section.refs-slide footer {
+  left: 44px;
+  bottom: 16px;
+}
+section.refs-slide::after {
+  right: 44px;
+  bottom: 16px;
+}
+
 .refs {
   columns: 2;
-  column-gap: 30px;
-  font-size: 10.6px;
-  line-height: 1.24;
+  column-gap: 22px;
+  font-size: 9px;
+  line-height: 1.22;
   margin-top: 2px;
 }
-.refs p { margin: 0 0 4.5px; break-inside: avoid; }
+.refs p { margin: 0 0 3px; break-inside: avoid; }
+.refs a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
 
 .pill {
   display: inline-block;

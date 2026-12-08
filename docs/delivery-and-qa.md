@@ -19,10 +19,10 @@ Delivery, timing, member contributions, and Q&A defence are worth **7 of the 20 
 
 - [ ] Full timed run on Sunday 6 Dec at 14:00, finishing under 14:30 (leaving ≥30s safety margin)
 - [ ] Every handover line spoken out loud word-for-word at least twice
-- [ ] Present from the rehearsal PPTX speaker notes (`dist/AliGanji_OmarAziz_AhmedLayan_IssaAmtot_Portfolio2_Presentation.pptx`) without reading slides verbatim
-- [ ] Every member can explain any source `[1]`–`[32]` on their own slides
-- [ ] Before final upload (Sun 6 Dec, 22:00), confirm Slide 15 (`Pending confirmation` → `Yes` or `None`)
-- [ ] Verify `dist/AliGanji_OmarAziz_AhmedLayan_IssaAmtot_Portfolio2_Presentation.pdf` renders cleanly on a second device; carry USB backup to DB117 by 13:50 on Tue 8 Dec
+- [ ] Present from the rehearsal PPTX speaker notes (`dist/Group2_Portfolio2_Presentation.pptx`) without reading slides verbatim
+- [ ] Every member can explain any Harvard source on their own slides
+- [x] Before final upload, confirm Slide 15 (`Yes` for all four contributing members)
+- [ ] Verify `dist/Group2_Portfolio2_Presentation.pdf` renders cleanly on a second device; carry USB backup to DB117 by 13:50 on Tue 8 Dec
 
 ---
 
@@ -45,7 +45,7 @@ Delivery, timing, member contributions, and Q&A defence are worth **7 of the 20 
 | **13** | EU AI Act | Why should a UK-based consulting company care about the EU AI Act, and what changed under the 2026 Digital Omnibus? | **Issa** | Regulation (EU) 2024/1689 applies extraterritorially whenever a UK company places AI systems on the EU market or its AI outputs are used inside the EU, while UK GDPR and ICO rules already govern UK personal data. While prohibitions (Feb 2025) and GPAI rules (Aug 2025) already apply, the 2026 Digital Omnibus postponed standalone high-risk system obligations to 2 December 2027 and embedded high-risk AI to 2 August 2028. |
 | **14** | Trusted Starter IDs | One scenario task is creating "trusted digital identities for new starters". What goes wrong if we automate that with AI? | **Issa** | Automated identity or biometric verification risks demographic bias, opaque rejections, and violating UK GDPR Article 22 restrictions on solely automated decisions, alongside high-risk classification under the EU AI Act. Under our recommendations, `ComplianceTeam` must complete a DPIA before deployment and `AdministrativeTeam` must retain a human-in-the-loop review and appeal path for every flagged onboarding case. |
 | **15** | IEA Energy | With data-centre electricity projected around 945 TWh by 2030, is the productivity gain of cloud AI worth the energy and financial cost? | **Ali** | Only when workloads are governed deliberately rather than defaulting to oversized frontier models for trivial tasks. Because inference is billed per token and drives nearly half of projected electricity growth, our company can capture AI's security and DevOps gains sustainably by using smaller task-specific models, AWS Trainium/Inferentia chips, low-carbon regions, cost allocation tags, and AWS carbon tracking. |
-| **16** | Delivery & Contingency | How did you verify your claims and manage team resilience under the 15-minute limit? | **Ali** | Each section owner verified sources against primary AWS docs, IEA, NCSC, NIST, and peer-reviewed papers, with numbered IEEE citations on every content slide. We used GitHub PR reviews, an honest AI-use declaration, scripted handovers targeting 14:00, and a contingency plan where I act as backup presenter while Slide 15 truthfully records each member's contribution. |
+| **16** | Delivery & Contingency | How did you verify your claims and manage team resilience under the 15-minute limit? | **Ali** | Each section owner verified sources against primary AWS docs, IEA, NCSC, NIST, and peer-reviewed papers, with Harvard citations on every content slide and full URLs on Slide 14. We used GitHub PR reviews, an honest AI-use declaration, scripted handovers targeting 14:00, and a contingency plan where I act as backup presenter while Slide 15 truthfully records each member's contribution. |
 
 ## If we get an unexpected question
 

@@ -3,13 +3,27 @@ name: Build slides
 on:
   push:
     branches: [main]
+    paths:
+      - "slides/**"
+      - "scripts/build.sh"
+      - ".marprc.yml"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/build-slides.yml"
   pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: build-slides-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,3 +38,13 @@ jobs:
           name: group2-slides
           path: dist/
           retention-days: 14
+      - name: Commit rebuilt PDF
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f dist/Group2_Portfolio2_Presentation.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-rebuild Group2_Portfolio2_Presentation.pdf [skip ci]"
+            git push
+          fi
